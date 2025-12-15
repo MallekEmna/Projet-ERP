@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree View -->
+        <record id="view_production_quality_issue_tree" model="ir.ui.view">
+            <field name="name">production.quality.issue.tree</field>
+            <field name="model">production.quality.issue</field>
+            <field name="arch" type="xml">
+                <list string="Défauts Qualité" decoration-danger="severity=='critical'" decoration-warning="severity=='high'">
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="production_order_id"/>
+                    <field name="machine_id"/>
+                    <field name="defect_type"/>
+                    <field name="severity" widget="badge"/>
+                    <field name="defect_quantity"/>
+                    <field name="state" widget="badge"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_production_quality_issue_form" model="ir.ui.view">
+            <field name="name">production.quality.issue.form</field>
+            <field name="model">production.quality.issue</field>
+            <field name="arch" type="xml">
+                <form string="Défaut Qualité">
+                    <header>
+                        <button name="action_confirm" string="Confirmer" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                        <button name="action_resolve" string="Résoudre" type="object" invisible="state != 'confirmed'"/>
+                        <button name="action_cancel" string="Annuler" type="object" invisible="state in ['resolved', 'cancelled']"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,resolved"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="date"/>
+                                <field name="production_order_id" options="{'no_create': True}"/>
+                                <field name="machine_id" options="{'no_create': True}"/>
+                                <field name="product_id" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="defect_type"/>
+                                <field name="severity" widget="badge"/>
+                                <field name="defect_quantity"/>
+                                <field name="total_quantity" readonly="1"/>
+                                <field name="detected_by"/>
+                                <field name="responsible_id"/>
+                            </group>
+                        </group>
+                        <group string="Description">
+                            <field name="description" placeholder="Décrivez le défaut qualité..."/>
+                        </group>
+                        <group string="Impact">
+                            <field name="cost_impact"/>
+                            <field name="rework_required"/>
+                            <field name="scrap_required"/>
+                        </group>
+                        <notebook>
+                            <page string="Analyse" name="analysis">
+                                <group>
+                                    <field name="root_cause" placeholder="Cause racine du défaut..."/>
+                                </group>
+                            </page>
+                            <page string="Actions" name="actions">
+                                <group>
+                                    <field name="corrective_action" placeholder="Action corrective..."/>
+                                    <field name="preventive_action" placeholder="Action préventive..."/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_production_quality_issue_search" model="ir.ui.view">
+            <field name="name">production.quality.issue.search</field>
+            <field name="model">production.quality.issue</field>
+            <field name="arch" type="xml">
+                <search string="Défauts Qualité">
+                    <field name="name"/>
+                    <field name="production_order_id"/>
+                    <field name="machine_id"/>
+                    <field name="defect_type"/>
+                    <filter string="Confirmés" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                    <filter string="Critiques" name="critical" domain="[('severity', '=', 'critical')]"/>
+                    <filter string="Non résolus" name="unresolved" domain="[('state', '!=', 'resolved')]"/>
+                    <group expand="0" string="Grouper par">
+                        <filter string="Gravité" name="group_severity" context="{'group_by': 'severity'}"/>
+                        <filter string="Type" name="group_type" context="{'group_by': 'defect_type'}"/>
+                        <filter string="Machine" name="group_machine" context="{'group_by': 'machine_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Graph Views -->
+        <record id="view_production_quality_issue_graph_by_type" model="ir.ui.view">
+            <field name="name">production.quality.issue.graph.by.type</field>
+            <field name="model">production.quality.issue</field>
+            <field name="arch" type="xml">
+                <graph string="Défauts Qualité par Type" type="bar">
+                    <field name="defect_type" type="row"/>
+                    <field name="defect_quantity" type="measure"/>
+                    <field name="severity" type="row"/>
+                </graph>
+            </field>
+        </record>
+        
+        <record id="view_production_quality_issue_graph_by_machine" model="ir.ui.view">
+            <field name="name">production.quality.issue.graph.by.machine</field>
+            <field name="model">production.quality.issue</field>
+            <field name="arch" type="xml">
+                <graph string="Défauts Qualité par Machine" type="bar" stacked="True">
+                    <field name="machine_id" type="row"/>
+                    <field name="defect_quantity" type="measure"/>
+                    <field name="severity" type="row"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Pivot View -->
+        <record id="view_production_quality_issue_pivot" model="ir.ui.view">
+            <field name="name">production.quality.issue.pivot</field>
+            <field name="model">production.quality.issue</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse des Défauts Qualité">
+                    <field name="machine_id" type="row"/>
+                    <field name="defect_type" type="col"/>
+                    <field name="defect_quantity" type="measure"/>
+                    <field name="severity" type="row"/>
+                </pivot>
+            </field>
+        </record>
+        
+        <!-- Kanban View -->
+        <record id="view_production_quality_issue_kanban" model="ir.ui.view">
+            <field name="name">production.quality.issue.kanban</field>
+            <field name="model">production.quality.issue</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="severity" class="o_kanban_dashboard">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="machine_id"/>
+                    <field name="defect_type"/>
+                    <field name="severity"/>
+                    <field name="defect_quantity"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_card oe_kanban_global_click"
+                                 decoration-danger="severity == 'critical'"
+                                 decoration-warning="severity == 'high'">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <div class="o_kanban_record_top_right">
+                                        <field name="severity" widget="badge"
+                                               decoration-danger="severity == 'critical'"
+                                               decoration-warning="severity == 'high'"/>
+                                    </div>
+                                </div>
+                                
+                                <div class="o_kanban_record_body">
+                                    <div class="mb-2">
+                                        <small class="text-muted">Machine: </small>
+                                        <strong><field name="machine_id"/></strong>
+                                    </div>
+                                    <div class="mb-2">
+                                        <small class="text-muted">Type: </small>
+                                        <strong><field name="defect_type"/></strong>
+                                    </div>
+                                    <div class="mb-2">
+                                        <small class="text-muted">Quantité: </small>
+                                        <strong><field name="defect_quantity"/></strong>
+                                    </div>
+                                    <div>
+                                        <field name="state" widget="badge"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_production_quality_issue" model="ir.actions.act_window">
+            <field name="name">Défauts Qualité</field>
+            <field name="res_model">production.quality.issue</field>
+            <field name="view_mode">graph,pivot,kanban,list,form</field>
+            <field name="context">{'search_default_unresolved': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Aucun défaut qualité enregistré
+                </p>
+                <p>
+                    Enregistrez les défauts qualité pour améliorer les processus de production.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
+

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Extension de la vue form MRP Production -->
+        <record id="view_production_order_enhanced_form" model="ir.ui.view">
+            <field name="name">mrp.production.form.enhanced</field>
+            <field name="model">mrp.production</field>
+            <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Métriques Smart Production" name="smart_metrics">
+                        <group>
+                            <group string="Performance">
+                                <field name="efficiency_rate" widget="progressbar"/>
+                                <field name="planned_duration"/>
+                                <field name="actual_duration"/>
+                            </group>
+                            <group string="Arrêts">
+                                <field name="stop_count"/>
+                                <field name="total_stop_duration"/>
+                            </group>
+                            <group string="Qualité">
+                                <field name="quality_rate" widget="progressbar"/>
+                                <field name="quality_issue_count"/>
+                            </group>
+                            <group string="Livraison">
+                                <field name="on_time_delivery" widget="boolean_toggle"/>
+                                <field name="delay_days"/>
+                            </group>
+                        </group>
+                        <group string="Recommandations IA">
+                            <field name="ai_recommendations" widget="text" readonly="1" nolabel="1"/>
+                        </group>
+                        <field name="stop_ids" nolabel="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="machine_id"/>
+                                <field name="date_start"/>
+                                <field name="duration"/>
+                                <field name="stop_type"/>
+                                <field name="cause"/>
+                            </list>
+                        </field>
+                        <field name="quality_issue_ids" nolabel="1">
+                            <list>
+                                <field name="name"/>
+                                <field name="date"/>
+                                <field name="defect_type"/>
+                                <field name="severity"/>
+                                <field name="defect_quantity"/>
+                            </list>
+                        </field>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Tree View Enhanced -->
+        <record id="view_production_order_enhanced_tree" model="ir.ui.view">
+            <field name="name">mrp.production.tree.enhanced</field>
+            <field name="model">mrp.production</field>
+            <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="efficiency_rate" widget="progressbar" optional="hide"/>
+                    <field name="stop_count" optional="hide"/>
+                    <field name="quality_rate" widget="progressbar" optional="hide"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_production_order_enhanced" model="ir.actions.act_window">
+            <field name="name">Ordres de Production</field>
+            <field name="res_model">mrp.production</field>
+            <field name="view_mode">list,form,kanban</field>
+        </record>
+
+    </data>
+</odoo>
+

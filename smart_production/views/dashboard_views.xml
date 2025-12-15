@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ============================================ -->
+        <!-- VUES - Définies en premier pour être référencées -->
+        <!-- ============================================ -->
+        
+        <!-- ============================================ -->
+        <!-- VUES KANBAN POUR MACHINES -->
+        <!-- ============================================ -->
+        
+        <!-- Vue Kanban Dashboard Machines par État -->
+        <record id="view_production_machine_kanban_dashboard" model="ir.ui.view">
+            <field name="name">production.machine.kanban.dashboard</field>
+            <field name="model">production.machine</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state" class="o_kanban_dashboard">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="state"/>
+                    <field name="oee_score"/>
+                    <field name="risk_level"/>
+                    <field name="stop_rate"/>
+                    <field name="total_stops"/>
+                    <field name="quality_rate"/>
+                    <field name="availability_rate"/>
+                    <field name="performance_rate"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="code"/> - <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <div class="o_kanban_record_top_right">
+                                        <field name="risk_level" widget="badge" 
+                                               decoration-danger="risk_level == 'critical'"
+                                               decoration-warning="risk_level == 'high'"
+                                               decoration-info="risk_level == 'medium'"/>
+                                    </div>
+                                </div>
+                                
+                                <div class="o_kanban_record_body">
+                                    <!-- État de la machine -->
+                                    <div class="mb-2">
+                                        <field name="state" widget="badge"
+                                               decoration-success="state == 'running'"
+                                               decoration-danger="state == 'stopped'"
+                                               decoration-warning="state == 'maintenance'"/>
+                                    </div>
+                                    
+                                    <!-- Score OEE -->
+                                    <div class="row mb-2">
+                                        <div class="col-6">
+                                            <small class="text-muted">Score OEE</small>
+                                            <div>
+                                                <strong><field name="oee_score"/>%</strong>
+                                            </div>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted">Arrêts</small>
+                                            <div>
+                                                <strong><field name="total_stops"/></strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Barre de progression OEE -->
+                                    <div class="mb-2">
+                                        <field name="oee_score" widget="progressbar"/>
+                                    </div>
+                                    
+                                    <!-- Métriques détaillées -->
+                                    <div class="row">
+                                        <div class="col-4 text-center">
+                                            <small class="text-muted d-block">Disponibilité</small>
+                                            <strong><field name="availability_rate"/>%</strong>
+                                        </div>
+                                        <div class="col-4 text-center">
+                                            <small class="text-muted d-block">Performance</small>
+                                            <strong><field name="performance_rate"/>%</strong>
+                                        </div>
+                                        <div class="col-4 text-center">
+                                            <small class="text-muted d-block">Qualité</small>
+                                            <strong><field name="quality_rate"/>%</strong>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Taux d'arrêt -->
+                                    <div class="mt-2">
+                                        <small class="text-muted">Taux d'arrêt: </small>
+                                        <strong decoration-danger="stop_rate > 10"
+                                                decoration-warning="stop_rate > 5">
+                                            <field name="stop_rate"/>%
+                                        </strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+        <!-- Vue Kanban Machines à Risque -->
+        <record id="view_production_machine_kanban_risk" model="ir.ui.view">
+            <field name="name">production.machine.kanban.risk</field>
+            <field name="model">production.machine</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="risk_level" class="o_kanban_dashboard">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="state"/>
+                    <field name="oee_score"/>
+                    <field name="risk_level"/>
+                    <field name="stop_rate"/>
+                    <field name="total_stops"/>
+                    <field name="quality_rate"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_card oe_kanban_global_click"
+                                 decoration-danger="risk_level == 'critical'"
+                                 decoration-warning="risk_level == 'high'">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="code"/> - <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <div class="o_kanban_record_top_right">
+                                        <field name="risk_level" widget="badge"
+                                               decoration-danger="risk_level == 'critical'"
+                                               decoration-warning="risk_level == 'high'"/>
+                                    </div>
+                                </div>
+                                
+                                <div class="o_kanban_record_body">
+                                    <div class="alert alert-danger" t-if="risk_level == 'critical'">
+                                        <strong>⚠️ RISQUE CRITIQUE</strong>
+                                        <div class="mt-2">
+                                            <div>OEE: <strong><field name="oee_score"/>%</strong></div>
+                                            <div>Taux d'arrêt: <strong><field name="stop_rate"/>%</strong></div>
+                                            <div>Arrêts totaux: <strong><field name="total_stops"/></strong></div>
+                                        </div>
+                                    </div>
+                                    <div class="alert alert-warning" t-if="risk_level == 'high'">
+                                        <strong>⚠️ RISQUE ÉLEVÉ</strong>
+                                        <div class="mt-2">
+                                            <div>OEE: <strong><field name="oee_score"/>%</strong></div>
+                                            <div>Taux d'arrêt: <strong><field name="stop_rate"/>%</strong></div>
+                                            <div>Arrêts totaux: <strong><field name="total_stops"/></strong></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- VUES GRAPHIQUES POUR MÉTRIQUES -->
+        <!-- ============================================ -->
+        
+        <!-- Vue Graphique OEE par Machine -->
+        <record id="view_production_machine_graph_metrics" model="ir.ui.view">
+            <field name="name">production.machine.graph.metrics</field>
+            <field name="model">production.machine</field>
+            <field name="arch" type="xml">
+                <graph string="Métriques de Performance OEE" type="bar">
+                    <field name="name" type="row"/>
+                    <field name="oee_score" type="measure"/>
+                    <field name="availability_rate" type="measure"/>
+                    <field name="performance_rate" type="measure"/>
+                    <field name="quality_rate" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Vue Graphique Comparaison OEE -->
+        <record id="view_production_machine_graph_oee_comparison" model="ir.ui.view">
+            <field name="name">production.machine.graph.oee.comparison</field>
+            <field name="model">production.machine</field>
+            <field name="arch" type="xml">
+                <graph string="Comparaison OEE par Machine" type="bar" stacked="False">
+                    <field name="name" type="row"/>
+                    <field name="oee_score" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Vue Graphique Succès - Machines Performantes (OEE > 85%) -->
+        <record id="view_production_machine_graph_success" model="ir.ui.view">
+            <field name="name">production.machine.graph.success</field>
+            <field name="model">production.machine</field>
+            <field name="arch" type="xml">
+                <graph string="Machines Performantes (OEE &gt; 85%)" type="bar">
+                    <field name="name" type="row"/>
+                    <field name="oee_score" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Vue Graphique Comparaison Disponibilité/Performance/Qualité -->
+        <record id="view_production_machine_graph_oee_components" model="ir.ui.view">
+            <field name="name">production.machine.graph.oee.components</field>
+            <field name="model">production.machine</field>
+            <field name="arch" type="xml">
+                <graph string="Composants OEE par Machine" type="bar" stacked="False">
+                    <field name="name" type="row"/>
+                    <field name="availability_rate" type="measure"/>
+                    <field name="performance_rate" type="measure"/>
+                    <field name="quality_rate" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Vue Graphique Taux d'Arrêt par Machine -->
+        <record id="view_production_machine_graph_stop_rate" model="ir.ui.view">
+            <field name="name">production.machine.graph.stop.rate</field>
+            <field name="model">production.machine</field>
+            <field name="arch" type="xml">
+                <graph string="Taux d'Arrêt par Machine" type="bar">
+                    <field name="name" type="row"/>
+                    <field name="stop_rate" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Vue Pivot Machines -->
+        <record id="view_production_machine_pivot" model="ir.ui.view">
+            <field name="name">production.machine.pivot</field>
+            <field name="model">production.machine</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse des Machines">
+                    <field name="machine_type" type="row"/>
+                    <field name="state" type="col"/>
+                    <field name="oee_score" type="measure"/>
+                    <field name="stop_rate" type="measure"/>
+                    <field name="risk_level" type="row"/>
+                </pivot>
+            </field>
+        </record>
+        
+        <!-- Vue Pivot Machines Détaillée -->
+        <record id="view_production_machine_pivot_detailed" model="ir.ui.view">
+            <field name="name">production.machine.pivot.detailed</field>
+            <field name="model">production.machine</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse Détaillée des Machines">
+                    <field name="machine_type" type="row"/>
+                    <field name="state" type="col"/>
+                    <field name="oee_score" type="measure"/>
+                    <field name="stop_rate" type="measure"/>
+                    <field name="availability_rate" type="measure"/>
+                    <field name="performance_rate" type="measure"/>
+                    <field name="quality_rate" type="measure"/>
+                    <field name="risk_level" type="row"/>
+                </pivot>
+            </field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- VUES GRAPHIQUES POUR ARRÊTS -->
+        <!-- ============================================ -->
+        
+        <!-- Vue Graphique Arrêts par Date (pour dashboard) -->
+        <record id="view_production_stop_graph_by_date_dashboard" model="ir.ui.view">
+            <field name="name">production.stop.graph.by.date.dashboard</field>
+            <field name="model">production.stop</field>
+            <field name="arch" type="xml">
+                <graph string="Arrêts par Date (7 derniers jours)" type="line">
+                    <field name="date_start" type="row" interval="day"/>
+                    <field name="duration" type="measure"/>
+                    <field name="stop_type" type="row"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Vue Graphique Arrêts par Type -->
+        <record id="view_production_stop_graph_by_type" model="ir.ui.view">
+            <field name="name">production.stop.graph.by.type</field>
+            <field name="model">production.stop</field>
+            <field name="arch" type="xml">
+                <graph string="Arrêts par Type" type="pie">
+                    <field name="stop_type" type="row"/>
+                    <field name="duration" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Vue Graphique Arrêts par Impact -->
+        <record id="view_production_stop_graph_by_impact" model="ir.ui.view">
+            <field name="name">production.stop.graph.by.impact</field>
+            <field name="model">production.stop</field>
+            <field name="arch" type="xml">
+                <graph string="Arrêts par Niveau d'Impact" type="bar">
+                    <field name="impact_level" type="row"/>
+                    <field name="duration" type="measure"/>
+                    <field name="stop_type" type="row"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Vue Pivot Arrêts Détaillée -->
+        <record id="view_production_stop_pivot_detailed" model="ir.ui.view">
+            <field name="name">production.stop.pivot.detailed</field>
+            <field name="model">production.stop</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse Détaillée des Arrêts">
+                    <field name="machine_id" type="row"/>
+                    <field name="stop_type" type="col"/>
+                    <field name="duration" type="measure"/>
+                    <field name="impact_level" type="row"/>
+                    <field name="date_start" type="col" interval="week"/>
+                </pivot>
+            </field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- VUES GRAPHIQUES POUR DÉFAUTS QUALITÉ -->
+        <!-- ============================================ -->
+        
+        <!-- Vue Graphique Défauts Qualité par Date -->
+        <record id="view_production_quality_issue_graph_by_date" model="ir.ui.view">
+            <field name="name">production.quality.issue.graph.by.date</field>
+            <field name="model">production.quality.issue</field>
+            <field name="arch" type="xml">
+                <graph string="Défauts Qualité par Date (30 jours)" type="line">
+                    <field name="date" type="row" interval="day"/>
+                    <field name="defect_quantity" type="measure"/>
+                    <field name="defect_type" type="row"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- ACTIONS POUR LES DASHBOARDS -->
+        <!-- ============================================ -->
+        
+        <!-- Action Dashboard Machines avec Vue Kanban -->
+        <record id="action_dashboard_machines" model="ir.actions.act_window">
+            <field name="name">Dashboard - État des Machines</field>
+            <field name="res_model">production.machine</field>
+            <field name="view_mode">kanban,graph,pivot,list,form</field>
+            <field name="view_id" ref="view_production_machine_kanban_dashboard"/>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_group_by_state': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Aucune machine configurée
+                </p>
+                <p>
+                    Créez des machines de production pour commencer le suivi.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Action Dashboard Arrêts -->
+        <record id="action_dashboard_stops" model="ir.actions.act_window">
+            <field name="name">Dashboard - Arrêts de Production</field>
+            <field name="res_model">production.stop</field>
+            <field name="view_mode">graph,pivot,list,form</field>
+            <field name="view_id" ref="smart_production.view_production_stop_graph_by_machine"/>
+            <field name="domain">[('state', '=', 'done')]</field>
+            <field name="context">{
+                'search_default_this_week': 1
+            }</field>
+        </record>
+        
+        <!-- Action Dashboard Risques -->
+        <record id="action_dashboard_risks" model="ir.actions.act_window">
+            <field name="name">Dashboard - Machines à Risque</field>
+            <field name="res_model">production.machine</field>
+            <field name="view_mode">kanban,graph,list,form</field>
+            <field name="view_id" ref="view_production_machine_kanban_risk"/>
+            <field name="domain">[('risk_level', 'in', ['high', 'critical'])]</field>
+            <field name="context">{'search_default_group_by_risk': 1}</field>
+        </record>
+        
+        <!-- Action Dashboard Qualité -->
+        <record id="action_dashboard_quality" model="ir.actions.act_window">
+            <field name="name">Dashboard - Défauts Qualité</field>
+            <field name="res_model">production.quality.issue</field>
+            <field name="view_mode">graph,pivot,kanban,list,form</field>
+            <field name="view_id" ref="smart_production.view_production_quality_issue_graph_by_type"/>
+            <field name="domain">[]</field>
+            <field name="context">{
+                'search_default_group_severity': 1
+            }</field>
+        </record>
+        
+        <!-- Action Dashboard Alertes IA -->
+        <record id="action_dashboard_alerts" model="ir.actions.act_window">
+            <field name="name">Dashboard - Alertes IA</field>
+            <field name="res_model">production.ai.alert</field>
+            <field name="view_mode">kanban,graph,pivot,list,form</field>
+            <field name="view_id" ref="smart_production.view_production_ai_alert_kanban"/>
+            <field name="domain">[]</field>
+            <field name="context">{
+                'search_default_group_level': 1
+            }</field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- FILTRES ET GROUPES PERSONNALISÉS -->
+        <!-- ============================================ -->
+        
+        <!-- Filtre Machines à Risque -->
+        <record id="filter_machines_high_risk" model="ir.filters">
+            <field name="name">Machines à Risque Élevé</field>
+            <field name="model_id">production.machine</field>
+            <field name="domain">[('risk_level', 'in', ['high', 'critical'])]</field>
+            <field name="context">{}</field>
+        </record>
+        
+        <!-- Filtre Arrêts 7 derniers jours -->
+        <record id="filter_stops_last_7_days" model="ir.filters">
+            <field name="name">Arrêts - 7 Derniers Jours</field>
+            <field name="model_id">production.stop</field>
+            <field name="domain">[('date_start', '>=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]</field>
+            <field name="context">{'search_default_last_7_days': 1}</field>
+        </record>
+        
+        <!-- Filtre Machines en Fonctionnement -->
+        <record id="filter_machines_running" model="ir.filters">
+            <field name="name">Machines en Fonctionnement</field>
+            <field name="model_id">production.machine</field>
+            <field name="domain">[('state', '=', 'running')]</field>
+            <field name="context">{}</field>
+        </record>
+        
+        <!-- Filtre Machines OEE Faible -->
+        <record id="filter_machines_low_oee" model="ir.filters">
+            <field name="name">Machines OEE &lt; 70%</field>
+            <field name="model_id">production.machine</field>
+            <field name="domain">[('oee_score', '&lt;', 70)]</field>
+            <field name="context">{}</field>
+        </record>
+        
+        <!-- Filtre Machines Performantes -->
+        <record id="filter_machines_high_performance" model="ir.filters">
+            <field name="name">Machines Performantes (OEE &gt; 85%)</field>
+            <field name="model_id">production.machine</field>
+            <field name="domain">[('oee_score', '&gt;', 85)]</field>
+            <field name="context">{}</field>
+        </record>
+        
+        <!-- Filtre Arrêts Non Planifiés -->
+        <record id="filter_stops_unplanned" model="ir.filters">
+            <field name="name">Arrêts Non Planifiés</field>
+            <field name="model_id">production.stop</field>
+            <field name="domain">[('stop_type', 'in', ['unplanned', 'breakdown'])]</field>
+            <field name="context">{}</field>
+        </record>
+        
+        <!-- Filtre Défauts Qualité Critiques -->
+        <record id="filter_quality_critical" model="ir.filters">
+            <field name="name">Défauts Qualité Critiques</field>
+            <field name="model_id">production.quality.issue</field>
+            <field name="domain">[('severity', '=', 'critical')]</field>
+            <field name="context">{}</field>
+        </record>
+        
+        <!-- Filtre Alertes Non Résolues -->
+        <record id="filter_alerts_unresolved" model="ir.filters">
+            <field name="name">Alertes Non Résolues</field>
+            <field name="model_id">production.ai.alert</field>
+            <field name="domain">[('state', 'in', ['new', 'read'])]</field>
+            <field name="context">{}</field>
+        </record>
+        
+    </data>
+</odoo>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Menu Principal -->
+        <menuitem id="menu_smart_production_root"
+                  name="Smart Production"
+                  sequence="10"
+                  web_icon="smart_production,static/description/icon.png"/>
+
+        <!-- Sous-menu Production -->
+        <menuitem id="menu_production"
+                  name="Production"
+                  parent="menu_smart_production_root"
+                  sequence="10"/>
+
+        <!-- Machines -->
+        <menuitem id="menu_production_machines"
+                  name="Machines"
+                  parent="menu_production"
+                  action="action_production_machine"
+                  sequence="10"/>
+
+        <!-- Arrêts -->
+        <menuitem id="menu_production_stops"
+                  name="Arrêts de Production"
+                  parent="menu_production"
+                  action="action_production_stop"
+                  sequence="20"/>
+
+        <!-- Ordres de Production -->
+        <menuitem id="menu_production_orders"
+                  name="Ordres de Production"
+                  parent="menu_production"
+                  action="action_production_order_enhanced"
+                  sequence="30"/>
+
+        <!-- Qualité -->
+        <menuitem id="menu_quality"
+                  name="Qualité"
+                  parent="menu_smart_production_root"
+                  sequence="20"/>
+
+        <menuitem id="menu_quality_issues"
+                  name="Défauts Qualité"
+                  parent="menu_quality"
+                  action="action_production_quality_issue"
+                  sequence="10"/>
+
+        <!-- Intelligence Artificielle -->
+        <menuitem id="menu_ai"
+                  name="Intelligence Artificielle"
+                  parent="menu_smart_production_root"
+                  sequence="30"/>
+
+        <!-- Dashboards -->
+        <menuitem id="menu_dashboards"
+                  name="Dashboards"
+                  parent="menu_smart_production_root"
+                  sequence="5"/>
+        
+        <menuitem id="menu_dashboard_machines"
+                  name="État des Machines"
+                  parent="menu_dashboards"
+                  action="action_dashboard_machines"
+                  sequence="10"/>
+        
+        <menuitem id="menu_dashboard_stops"
+                  name="Arrêts de Production"
+                  parent="menu_dashboards"
+                  action="action_dashboard_stops"
+                  sequence="20"/>
+        
+        <menuitem id="menu_dashboard_risks"
+                  name="Machines à Risque"
+                  parent="menu_dashboards"
+                  action="action_dashboard_risks"
+                  sequence="30"/>
+        
+        <menuitem id="menu_dashboard_quality"
+                  name="Défauts Qualité"
+                  parent="menu_dashboards"
+                  action="action_dashboard_quality"
+                  sequence="50"/>
+        
+        <menuitem id="menu_dashboard_alerts"
+                  name="Alertes IA"
+                  parent="menu_dashboards"
+                  action="action_dashboard_alerts"
+                  sequence="60"/>
+
+        <menuitem id="menu_ai_rules"
+                  name="Règles IA"
+                  parent="menu_ai"
+                  action="action_production_ai_rule"
+                  sequence="20"/>
+
+        <menuitem id="menu_ai_alerts"
+                  name="Alertes IA"
+                  parent="menu_ai"
+                  action="action_production_ai_alert"
+                  sequence="30"/>
+
+        <!-- Chatbot temporairement désactivé -->
+        <!-- <menuitem id="menu_ai_chatbot"
+                  name="Chatbot IA"
+                  parent="menu_ai"
+                  action="action_chatbot"
+                  sequence="40"/> -->
+
+    </data>
+</odoo>
+

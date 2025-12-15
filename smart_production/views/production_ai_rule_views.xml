@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree View -->
+        <record id="view_production_ai_rule_tree" model="ir.ui.view">
+            <field name="name">production.ai.rule.tree</field>
+            <field name="model">production.ai.rule</field>
+            <field name="arch" type="xml">
+                <list string="Règles IA">
+                    <field name="name"/>
+                    <field name="rule_type"/>
+                    <field name="condition_type"/>
+                    <field name="operator"/>
+                    <field name="threshold_value"/>
+                    <field name="alert_level" widget="badge"/>
+                    <field name="active" widget="boolean_toggle"/>
+                    <field name="priority"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_production_ai_rule_form" model="ir.ui.view">
+            <field name="name">production.ai.rule.form</field>
+            <field name="model">production.ai.rule</field>
+            <field name="arch" type="xml">
+                <form string="Règle IA">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="priority"/>
+                                <field name="rule_type"/>
+                            </group>
+                            <group>
+                                <field name="alert_level" widget="badge"/>
+                            </group>
+                        </group>
+                        <group string="Description">
+                            <field name="description" placeholder="Description de la règle..."/>
+                        </group>
+                        <notebook>
+                            <page string="Condition" name="condition">
+                                <group>
+                                    <field name="condition_type"/>
+                                    <field name="operator"/>
+                                    <field name="threshold_value"/>
+                                    <field name="time_period_days"/>
+                                </group>
+                            </page>
+                            <page string="Action" name="action">
+                                <group>
+                                    <field name="alert_message" placeholder="Message d'alerte à afficher..."/>
+                                    <field name="recommendation" placeholder="Recommandation à donner..."/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_production_ai_rule_search" model="ir.ui.view">
+            <field name="name">production.ai.rule.search</field>
+            <field name="model">production.ai.rule</field>
+            <field name="arch" type="xml">
+                <search string="Règles IA">
+                    <field name="name"/>
+                    <field name="rule_type"/>
+                    <filter string="Actives" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Risque Machine" name="machine_risk" domain="[('rule_type', '=', 'machine_risk')]"/>
+                    <filter string="Alerte Arrêt" name="stop_alert" domain="[('rule_type', '=', 'stop_alert')]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_production_ai_rule" model="ir.actions.act_window">
+            <field name="name">Règles IA</field>
+            <field name="res_model">production.ai.rule</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+        </record>
+
+        <!-- Alert Tree View -->
+        <record id="view_production_ai_alert_tree" model="ir.ui.view">
+            <field name="name">production.ai.alert.tree</field>
+            <field name="model">production.ai.alert</field>
+            <field name="arch" type="xml">
+                <list string="Alertes IA" decoration-danger="level=='critical'" decoration-warning="level=='error'">
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="machine_id"/>
+                    <field name="production_order_id"/>
+                    <field name="level" widget="badge"/>
+                    <field name="state" widget="badge"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Alert Form View -->
+        <record id="view_production_ai_alert_form" model="ir.ui.view">
+            <field name="name">production.ai.alert.form</field>
+            <field name="model">production.ai.alert</field>
+            <field name="arch" type="xml">
+                <form string="Alerte IA">
+                    <header>
+                        <button name="action_acknowledge" string="Reconnaître" type="object" class="oe_highlight" invisible="state != 'new'"/>
+                        <button name="action_resolve" string="Résoudre" type="object" invisible="state == 'resolved'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="new,acknowledged,resolved"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="date"/>
+                                <field name="rule_id" readonly="1"/>
+                                <field name="level" widget="badge"/>
+                            </group>
+                            <group>
+                                <field name="machine_id" readonly="1"/>
+                                <field name="production_order_id" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="Message">
+                            <field name="message" readonly="1" nolabel="1"/>
+                        </group>
+                        <group string="Recommandation">
+                            <field name="recommendation" readonly="1" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Alert Search View -->
+        <record id="view_production_ai_alert_search" model="ir.ui.view">
+            <field name="name">production.ai.alert.search</field>
+            <field name="model">production.ai.alert</field>
+            <field name="arch" type="xml">
+                <search string="Alertes IA">
+                    <field name="name"/>
+                    <field name="machine_id"/>
+                    <field name="message"/>
+                    <filter string="Nouvelles" name="new" domain="[('state', '=', 'new')]"/>
+                    <filter string="Critiques" name="critical" domain="[('level', '=', 'critical')]"/>
+                    <filter string="Non résolues" name="unresolved" domain="[('state', '!=', 'resolved')]"/>
+                    <separator/>
+                    <filter string="Aujourd'hui" name="today" domain="[('date', '>=', datetime.datetime.now().strftime('%Y-%m-%d 00:00:00'))]"/>
+                    <filter string="Cette semaine" name="this_week" domain="[('date', '>=', (datetime.datetime.now() - datetime.timedelta(days=7)).strftime('%Y-%m-%d 00:00:00'))]"/>
+                    <group expand="0" string="Grouper par">
+                        <filter string="Niveau" name="group_level" context="{'group_by': 'level'}"/>
+                        <filter string="Machine" name="group_machine" context="{'group_by': 'machine_id'}"/>
+                        <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Alert Kanban View -->
+        <record id="view_production_ai_alert_kanban" model="ir.ui.view">
+            <field name="name">production.ai.alert.kanban</field>
+            <field name="model">production.ai.alert</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="level" class="o_kanban_dashboard">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="date"/>
+                    <field name="level"/>
+                    <field name="state"/>
+                    <field name="machine_id"/>
+                    <field name="message"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_card oe_kanban_global_click"
+                                 decoration-danger="level == 'critical'"
+                                 decoration-warning="level == 'error'"
+                                 decoration-info="level == 'warning'">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <div class="o_kanban_record_top_right">
+                                        <field name="level" widget="badge"
+                                               decoration-danger="level == 'critical'"
+                                               decoration-warning="level == 'error'"
+                                               decoration-info="level == 'warning'"/>
+                                    </div>
+                                </div>
+                                
+                                <div class="o_kanban_record_body">
+                                    <div class="mb-2">
+                                        <small class="text-muted">Date: </small>
+                                        <strong><field name="date"/></strong>
+                                    </div>
+                                    <div class="mb-2" t-if="machine_id">
+                                        <small class="text-muted">Machine: </small>
+                                        <strong><field name="machine_id"/></strong>
+                                    </div>
+                                    <div class="mb-2">
+                                        <small><field name="message"/></small>
+                                    </div>
+                                    <div>
+                                        <field name="state" widget="badge"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+        <!-- Alert Graph Views -->
+        <record id="view_production_ai_alert_graph_by_level" model="ir.ui.view">
+            <field name="name">production.ai.alert.graph.by.level</field>
+            <field name="model">production.ai.alert</field>
+            <field name="arch" type="xml">
+                <graph string="Alertes IA par Niveau" type="pie">
+                    <field name="level" type="row"/>
+                    <field name="id" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <record id="view_production_ai_alert_graph_by_machine" model="ir.ui.view">
+            <field name="name">production.ai.alert.graph.by.machine</field>
+            <field name="model">production.ai.alert</field>
+            <field name="arch" type="xml">
+                <graph string="Alertes IA par Machine" type="bar">
+                    <field name="machine_id" type="row"/>
+                    <field name="id" type="measure"/>
+                    <field name="level" type="row"/>
+                </graph>
+            </field>
+        </record>
+        
+        <record id="view_production_ai_alert_graph_by_date" model="ir.ui.view">
+            <field name="name">production.ai.alert.graph.by.date</field>
+            <field name="model">production.ai.alert</field>
+            <field name="arch" type="xml">
+                <graph string="Alertes IA par Date (30 jours)" type="line">
+                    <field name="date" type="row" interval="day"/>
+                    <field name="id" type="measure"/>
+                    <field name="level" type="row"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Alert Pivot View -->
+        <record id="view_production_ai_alert_pivot" model="ir.ui.view">
+            <field name="name">production.ai.alert.pivot</field>
+            <field name="model">production.ai.alert</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse des Alertes IA">
+                    <field name="machine_id" type="row"/>
+                    <field name="level" type="col"/>
+                    <field name="id" type="measure"/>
+                    <field name="state" type="row"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Alert Action -->
+        <record id="action_production_ai_alert" model="ir.actions.act_window">
+            <field name="name">Alertes IA</field>
+            <field name="res_model">production.ai.alert</field>
+            <field name="view_mode">kanban,graph,pivot,list,form</field>
+            <field name="context">{'search_default_new': 1}</field>
+        </record>
+
+    </data>
+</odoo>
+

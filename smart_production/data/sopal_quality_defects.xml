@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Guide des types de défauts qualité pour robinets SOPAL -->
+        <!-- 
+        Types de défauts à utiliser dans le champ defect_type:
+        
+        DIMENSION:
+        - Filetage incorrect (pas, diamètre)
+        - Dimensions du corps hors tolérance
+        - Perçage décalé ou mal dimensionné
+        - Écart de longueur/de hauteur
+        
+        SURFACE:
+        - Rayures sur le chrome
+        - Bulles dans le chromage
+        - Inégalités de surface
+        - Taches d'oxydation
+        - Finition non conforme
+        
+        COLOR:
+        - Nuance de chrome différente
+        - Décoloration
+        - Inhomogénéité de la couleur
+        
+        FUNCTIONALITY:
+        - Fuite d'eau (étanchéité)
+        - Poignée qui ne tourne pas correctement
+        - Cartouche défectueuse
+        - Joint défectueux
+        - Débit d'eau insuffisant
+        - Bruit anormal
+        
+        PACKAGING:
+        - Emballage endommagé
+        - Pièces manquantes dans le kit
+        - Documentation manquante
+        - Étiquetage incorrect
+        
+        OTHER:
+        - Soudure défectueuse
+        - Matière première de mauvaise qualité
+        - Contamination
+        -->
+    </data>
+</odoo>
+
+
+
+

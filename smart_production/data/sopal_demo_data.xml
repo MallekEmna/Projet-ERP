@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Machines de production SOPAL - Usine de fabrication de robinets -->
+        
+        <!-- Ligne 1: Moulage/Injection -->
+        <record id="sopal_machine_molding_01" model="production.machine">
+            <field name="name">Presse d'Injection Moulage Ligne 1</field>
+            <field name="code">SOPAL-MOLD-01</field>
+            <field name="machine_type">Presse d'Injection</field>
+            <field name="manufacturer">Haitian</field>
+            <field name="model">MA12000/3700</field>
+            <field name="serial_number">HT-2023-001</field>
+            <field name="installation_date">2023-01-15</field>
+            <field name="state">running</field>
+            <field name="notes">Machine principale pour le moulage des corps de robinets en laiton</field>
+        </record>
+
+        <record id="sopal_machine_molding_02" model="production.machine">
+            <field name="name">Presse d'Injection Moulage Ligne 2</field>
+            <field name="code">SOPAL-MOLD-02</field>
+            <field name="machine_type">Presse d'Injection</field>
+            <field name="manufacturer">Haitian</field>
+            <field name="model">MA12000/3700</field>
+            <field name="serial_number">HT-2023-002</field>
+            <field name="installation_date">2023-01-15</field>
+            <field name="state">running</field>
+            <field name="notes">Machine secondaire pour le moulage des corps de robinets</field>
+        </record>
+
+        <!-- Ligne 2: Usinage -->
+        <record id="sopal_machine_machining_01" model="production.machine">
+            <field name="name">Centre d'Usinage CNC Ligne 1</field>
+            <field name="code">SOPAL-CNC-01</field>
+            <field name="machine_type">Centre d'Usinage CNC</field>
+            <field name="manufacturer">Haas</field>
+            <field name="model">VF-2SS</field>
+            <field name="serial_number">HA-2022-045</field>
+            <field name="installation_date">2022-06-10</field>
+            <field name="state">running</field>
+            <field name="notes">Usinage des filetages et perçages des robinets</field>
+        </record>
+
+        <record id="sopal_machine_machining_02" model="production.machine">
+            <field name="name">Centre d'Usinage CNC Ligne 2</field>
+            <field name="code">SOPAL-CNC-02</field>
+            <field name="machine_type">Centre d'Usinage CNC</field>
+            <field name="manufacturer">Haas</field>
+            <field name="model">VF-2SS</field>
+            <field name="serial_number">HA-2022-046</field>
+            <field name="installation_date">2022-06-10</field>
+            <field name="state">idle</field>
+            <field name="notes">Usinage des filetages et perçages des robinets</field>
+        </record>
+
+        <!-- Ligne 3: Polissage -->
+        <record id="sopal_machine_polishing_01" model="production.machine">
+            <field name="name">Machine de Polissage Automatique Ligne 1</field>
+            <field name="code">SOPAL-POL-01</field>
+            <field name="machine_type">Machine de Polissage</field>
+            <field name="manufacturer">Rosler</field>
+            <field name="model">RBT 2000</field>
+            <field name="serial_number">RS-2021-089</field>
+            <field name="installation_date">2021-09-20</field>
+            <field name="state">running</field>
+            <field name="notes">Polissage automatique des surfaces de robinets</field>
+        </record>
+
+        <record id="sopal_machine_polishing_02" model="production.machine">
+            <field name="name">Machine de Polissage Automatique Ligne 2</field>
+            <field name="code">SOPAL-POL-02</field>
+            <field name="machine_type">Machine de Polissage</field>
+            <field name="manufacturer">Rosler</field>
+            <field name="model">RBT 2000</field>
+            <field name="serial_number">RS-2021-090</field>
+            <field name="installation_date">2021-09-20</field>
+            <field name="state">maintenance</field>
+            <field name="notes">Polissage automatique des surfaces de robinets - En maintenance préventive</field>
+        </record>
+
+        <!-- Ligne 4: Assemblage -->
+        <record id="sopal_machine_assembly_01" model="production.machine">
+            <field name="name">Ligne d'Assemblage Automatique Ligne 1</field>
+            <field name="code">SOPAL-ASS-01</field>
+            <field name="machine_type">Ligne d'Assemblage</field>
+            <field name="manufacturer">Custom SOPAL</field>
+            <field name="model">ASS-2023-V2</field>
+            <field name="serial_number">SP-2023-001</field>
+            <field name="installation_date">2023-03-05</field>
+            <field name="state">running</field>
+            <field name="notes">Assemblage automatique des robinets (joints, cartouches, poignées)</field>
+        </record>
+
+        <record id="sopal_machine_assembly_02" model="production.machine">
+            <field name="name">Ligne d'Assemblage Semi-Automatique Ligne 2</field>
+            <field name="code">SOPAL-ASS-02</field>
+            <field name="machine_type">Ligne d'Assemblage</field>
+            <field name="manufacturer">Custom SOPAL</field>
+            <field name="model">ASS-2022-V1</field>
+            <field name="serial_number">SP-2022-015</field>
+            <field name="installation_date">2022-11-12</field>
+            <field name="state">running</field>
+            <field name="notes">Assemblage semi-automatique pour séries spéciales</field>
+        </record>
+
+        <!-- Ligne 5: Test Qualité -->
+        <record id="sopal_machine_test_01" model="production.machine">
+            <field name="name">Station de Test Étanchéité Ligne 1</field>
+            <field name="code">SOPAL-TEST-01</field>
+            <field name="machine_type">Station de Test</field>
+            <field name="manufacturer">Custom SOPAL</field>
+            <field name="model">TEST-HYDRO-2023</field>
+            <field name="serial_number">SP-TEST-001</field>
+            <field name="installation_date">2023-04-10</field>
+            <field name="state">running</field>
+            <field name="notes">Test d'étanchéité sous pression pour tous les robinets</field>
+        </record>
+
+        <record id="sopal_machine_test_02" model="production.machine">
+            <field name="name">Station de Test Fonctionnement Ligne 2</field>
+            <field name="code">SOPAL-TEST-02</field>
+            <field name="machine_type">Station de Test</field>
+            <field name="manufacturer">Custom SOPAL</field>
+            <field name="model">TEST-FUNC-2023</field>
+            <field name="serial_number">SP-TEST-002</field>
+            <field name="installation_date">2023-04-10</field>
+            <field name="state">running</field>
+            <field name="notes">Test de fonctionnement et de rotation des poignées</field>
+        </record>
+
+        <!-- Ligne 6: Finition -->
+        <record id="sopal_machine_finishing_01" model="production.machine">
+            <field name="name">Ligne de Finition Chromage Ligne 1</field>
+            <field name="code">SOPAL-FIN-01</field>
+            <field name="machine_type">Ligne de Finition</field>
+            <field name="manufacturer">Custom SOPAL</field>
+            <field name="model">FIN-CHROME-2022</field>
+            <field name="serial_number">SP-FIN-001</field>
+            <field name="installation_date">2022-08-15</field>
+            <field name="state">running</field>
+            <field name="notes">Traitement de surface et chromage des robinets</field>
+        </record>
+
+        <record id="sopal_machine_finishing_02" model="production.machine">
+            <field name="name">Ligne de Finition Émaillage Ligne 2</field>
+            <field name="code">SOPAL-FIN-02</field>
+            <field name="machine_type">Ligne de Finition</field>
+            <field name="manufacturer">Custom SOPAL</field>
+            <field name="model">FIN-EMAIL-2022</field>
+            <field name="serial_number">SP-FIN-002</field>
+            <field name="installation_date">2022-08-15</field>
+            <field name="state">idle</field>
+            <field name="notes">Émaillage et finition pour robinets design</field>
+        </record>
+
+        <!-- Ligne 7: Emballage -->
+        <record id="sopal_machine_packaging_01" model="production.machine">
+            <field name="name">Ligne d'Emballage Automatique Ligne 1</field>
+            <field name="code">SOPAL-PACK-01</field>
+            <field name="machine_type">Ligne d'Emballage</field>
+            <field name="manufacturer">Custom SOPAL</field>
+            <field name="model">PACK-AUTO-2023</field>
+            <field name="serial_number">SP-PACK-001</field>
+            <field name="installation_date">2023-05-20</field>
+            <field name="state">running</field>
+            <field name="notes">Emballage automatique des robinets finis</field>
+        </record>
+
+    </data>
+</odoo>
+
+
+
+

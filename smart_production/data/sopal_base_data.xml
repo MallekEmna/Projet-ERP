@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <!-- ============================================ -->
+        <!-- CATÉGORIES DE PRODUITS -->
+        <!-- ============================================ -->
+        
+        <record id="product_category_robinets" model="product.category">
+            <field name="name">Robinets</field>
+            <field name="parent_id" ref="product.product_category_all"/>
+        </record>
+        
+        <record id="product_category_robinets_lavabo" model="product.category">
+            <field name="name">Robinets Lavabo</field>
+            <field name="parent_id" ref="product_category_robinets"/>
+        </record>
+        
+        <record id="product_category_robinets_cuisine" model="product.category">
+            <field name="name">Robinets Cuisine</field>
+            <field name="parent_id" ref="product_category_robinets"/>
+        </record>
+        
+        <record id="product_category_robinets_douche" model="product.category">
+            <field name="name">Robinets Douche</field>
+            <field name="parent_id" ref="product_category_robinets"/>
+        </record>
+        
+        <record id="product_category_matiere_premiere" model="product.category">
+            <field name="name">Matières Premières</field>
+            <field name="parent_id" ref="product.product_category_all"/>
+        </record>
+        
+        <record id="product_category_composants" model="product.category">
+            <field name="name">Composants</field>
+            <field name="parent_id" ref="product.product_category_all"/>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- FOURNISSEURS -->
+        <!-- ============================================ -->
+        
+        <record id="res_partner_supplier_laiton" model="res.partner">
+            <field name="name">Métaux du Nord</field>
+            <field name="is_company">True</field>
+            <field name="street">123 Rue de l'Industrie</field>
+            <field name="city">Lille</field>
+            <field name="zip">59000</field>
+            <field name="country_id" ref="base.fr"/>
+            <field name="phone">+33 3 20 12 34 56</field>
+            <field name="email">contact@metaux-nord.fr</field>
+            <field name="website">www.metaux-nord.fr</field>
+            <field name="comment">Fournisseur principal de laiton pour moulage</field>
+        </record>
+        
+        <record id="res_partner_supplier_chrome" model="res.partner">
+            <field name="name">Chrome Industries</field>
+            <field name="is_company">True</field>
+            <field name="street">456 Avenue de la Chimie</field>
+            <field name="city">Lyon</field>
+            <field name="zip">69000</field>
+            <field name="country_id" ref="base.fr"/>
+            <field name="phone">+33 4 72 34 56 78</field>
+            <field name="email">info@chrome-industries.fr</field>
+            <field name="website">www.chrome-industries.fr</field>
+            <field name="comment">Fournisseur de solutions de chromage et finition</field>
+        </record>
+        
+        <record id="res_partner_supplier_joints" model="res.partner">
+            <field name="name">Joints Techniques SA</field>
+            <field name="is_company">True</field>
+            <field name="street">789 Boulevard Industriel</field>
+            <field name="city">Strasbourg</field>
+            <field name="zip">67000</field>
+            <field name="country_id" ref="base.fr"/>
+            <field name="phone">+33 3 88 56 78 90</field>
+            <field name="email">ventes@joints-techniques.fr</field>
+            <field name="website">www.joints-techniques.fr</field>
+            <field name="comment">Fournisseur de joints d'étanchéité et cartouches</field>
+        </record>
+        
+        <record id="res_partner_supplier_poignees" model="res.partner">
+            <field name="name">Design Poignées</field>
+            <field name="is_company">True</field>
+            <field name="street">321 Rue du Design</field>
+            <field name="city">Paris</field>
+            <field name="zip">75001</field>
+            <field name="country_id" ref="base.fr"/>
+            <field name="phone">+33 1 42 78 90 12</field>
+            <field name="email">contact@design-poignees.fr</field>
+            <field name="website">www.design-poignees.fr</field>
+            <field name="comment">Fournisseur de poignées et accessoires design</field>
+        </record>
+        
+        <record id="res_partner_supplier_emballage" model="res.partner">
+            <field name="name">Emballages Pro</field>
+            <field name="is_company">True</field>
+            <field name="street">654 Zone Industrielle</field>
+            <field name="city">Nantes</field>
+            <field name="zip">44000</field>
+            <field name="country_id" ref="base.fr"/>
+            <field name="phone">+33 2 40 90 12 34</field>
+            <field name="email">commercial@emballages-pro.fr</field>
+            <field name="website">www.emballages-pro.fr</field>
+            <field name="comment">Fournisseur de cartons et emballages</field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- CLIENTS -->
+        <!-- ============================================ -->
+        
+        <record id="res_partner_customer_distributeur1" model="res.partner">
+            <field name="name">Distributeur Bâtiment Plus</field>
+            <field name="is_company">True</field>
+            <field name="street">100 Avenue du Commerce</field>
+            <field name="city">Paris</field>
+            <field name="zip">75015</field>
+            <field name="country_id" ref="base.fr"/>
+            <field name="phone">+33 1 45 67 89 01</field>
+            <field name="email">achats@batiment-plus.fr</field>
+            <field name="website">www.batiment-plus.fr</field>
+            <field name="comment">Client principal - Distributeur national</field>
+        </record>
+        
+        <record id="res_partner_customer_distributeur2" model="res.partner">
+            <field name="name">Sanitaire Pro Distribution</field>
+            <field name="is_company">True</field>
+            <field name="street">200 Rue de la Distribution</field>
+            <field name="city">Lyon</field>
+            <field name="zip">69003</field>
+            <field name="country_id" ref="base.fr"/>
+            <field name="phone">+33 4 78 90 12 34</field>
+            <field name="email">commandes@sanitaire-pro.fr</field>
+            <field name="website">www.sanitaire-pro.fr</field>
+            <field name="comment">Distributeur régional - Grandes quantités</field>
+        </record>
+        
+        <record id="res_partner_customer_export" model="res.partner">
+            <field name="name">Export Sanitaire International</field>
+            <field name="is_company">True</field>
+            <field name="street">300 Boulevard Export</field>
+            <field name="city">Marseille</field>
+            <field name="zip">13001</field>
+            <field name="country_id" ref="base.fr"/>
+            <field name="phone">+33 4 91 23 45 67</field>
+            <field name="email">export@sanitaire-intl.fr</field>
+            <field name="website">www.sanitaire-intl.fr</field>
+            <field name="comment">Client export - Commandes internationales</field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- MATIÈRES PREMIÈRES -->
+        <!-- ============================================ -->
+        
+        <record id="product_laiton_brut" model="product.product">
+            <field name="name">Laiton Brut - Barres</field>
+            <field name="default_code">MAT-LAITON-001</field>
+            <field name="categ_id" ref="product_category_matiere_premiere"/>
+            <field name="purchase_ok">True</field>
+            <field name="sale_ok">False</field>
+            <field name="uom_id" ref="uom.product_uom_kgm"/>
+            <field name="uom_po_id" ref="uom.product_uom_kgm"/>
+            <field name="standard_price">8.50</field>
+            <field name="list_price">0</field>
+            <field name="weight">1.0</field>
+            <field name="description">Laiton brut en barres pour moulage - Qualité C37700</field>
+        </record>
+        
+        <record id="product_chrome_solution" model="product.product">
+            <field name="name">Solution de Chromage</field>
+            <field name="default_code">MAT-CHROME-001</field>
+            <field name="categ_id" ref="product_category_matiere_premiere"/>
+            <field name="purchase_ok">True</field>
+            <field name="sale_ok">False</field>
+            <field name="uom_id" ref="uom.product_uom_litre"/>
+            <field name="uom_po_id" ref="uom.product_uom_litre"/>
+            <field name="standard_price">45.00</field>
+            <field name="list_price">0</field>
+            <field name="weight">1.2</field>
+            <field name="description">Solution de chromage pour traitement de surface</field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- COMPOSANTS -->
+        <!-- ============================================ -->
+        
+        <record id="product_joint_etancheite" model="product.product">
+            <field name="name">Joint d'Étanchéité Standard</field>
+            <field name="default_code">COMP-JOINT-001</field>
+            <field name="categ_id" ref="product_category_composants"/>
+            <field name="purchase_ok">True</field>
+            <field name="sale_ok">False</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">0.25</field>
+            <field name="list_price">0</field>
+            <field name="weight">0.01</field>
+            <field name="description">Joint d'étanchéité en caoutchouc pour robinets</field>
+        </record>
+        
+        <record id="product_cartouche_melangeur" model="product.product">
+            <field name="name">Cartouche Mélangeur Céramique</field>
+            <field name="default_code">COMP-CART-001</field>
+            <field name="categ_id" ref="product_category_composants"/>
+            <field name="purchase_ok">True</field>
+            <field name="sale_ok">False</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">3.50</field>
+            <field name="list_price">0</field>
+            <field name="weight">0.15</field>
+            <field name="description">Cartouche mélangeur céramique 35mm - Standard</field>
+        </record>
+        
+        <record id="product_poignee_standard" model="product.product">
+            <field name="name">Poignée Standard Chrome</field>
+            <field name="default_code">COMP-POIG-001</field>
+            <field name="categ_id" ref="product_category_composants"/>
+            <field name="purchase_ok">True</field>
+            <field name="sale_ok">False</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">2.80</field>
+            <field name="list_price">0</field>
+            <field name="weight">0.12</field>
+            <field name="description">Poignée standard chromée pour robinets</field>
+        </record>
+        
+        <record id="product_vis_fixation" model="product.product">
+            <field name="name">Vis de Fixation M6</field>
+            <field name="default_code">COMP-VIS-001</field>
+            <field name="categ_id" ref="product_category_composants"/>
+            <field name="purchase_ok">True</field>
+            <field name="sale_ok">False</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">0.08</field>
+            <field name="list_price">0</field>
+            <field name="weight">0.005</field>
+            <field name="description">Vis de fixation inox M6x20mm - Lot de 4</field>
+        </record>
+        
+        <record id="product_emballage_carton" model="product.product">
+            <field name="name">Carton Emballage Robinet</field>
+            <field name="default_code">COMP-CARTON-001</field>
+            <field name="categ_id" ref="product_category_composants"/>
+            <field name="purchase_ok">True</field>
+            <field name="sale_ok">False</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">0.35</field>
+            <field name="list_price">0</field>
+            <field name="weight">0.2</field>
+            <field name="description">Carton d'emballage avec notice pour robinet</field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- PRODUITS FINIS - ROBINETS -->
+        <!-- ============================================ -->
+        
+        <record id="product_robinet_lavabo_classic" model="product.product">
+            <field name="name">Robinet Lavabo Classic Chrome</field>
+            <field name="default_code">SOPAL-LAV-CLASSIC-001</field>
+            <field name="categ_id" ref="product_category_robinets_lavabo"/>
+            <field name="purchase_ok">False</field>
+            <field name="sale_ok">True</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">18.50</field>
+            <field name="list_price">45.00</field>
+            <field name="weight">0.85</field>
+            <field name="description">Robinet lavabo classique chromé - Modèle SOPAL Classic</field>
+            <field name="tracking">none</field>
+        </record>
+        
+        <record id="product_robinet_lavabo_design" model="product.product">
+            <field name="name">Robinet Lavabo Design Chrome</field>
+            <field name="default_code">SOPAL-LAV-DESIGN-001</field>
+            <field name="categ_id" ref="product_category_robinets_lavabo"/>
+            <field name="purchase_ok">False</field>
+            <field name="sale_ok">True</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">22.00</field>
+            <field name="list_price">55.00</field>
+            <field name="weight">0.95</field>
+            <field name="description">Robinet lavabo design moderne chromé - Modèle SOPAL Design</field>
+            <field name="tracking">none</field>
+        </record>
+        
+        <record id="product_robinet_cuisine_standard" model="product.product">
+            <field name="name">Robinet Cuisine Standard Chrome</field>
+            <field name="default_code">SOPAL-CUI-STD-001</field>
+            <field name="categ_id" ref="product_category_robinets_cuisine"/>
+            <field name="purchase_ok">False</field>
+            <field name="sale_ok">True</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">25.00</field>
+            <field name="list_price">65.00</field>
+            <field name="weight">1.20</field>
+            <field name="description">Robinet cuisine standard chromé avec bec haut - Modèle SOPAL Cuisine</field>
+            <field name="tracking">none</field>
+        </record>
+        
+        <record id="product_robinet_cuisine_professionnel" model="product.product">
+            <field name="name">Robinet Cuisine Professionnel Chrome</field>
+            <field name="default_code">SOPAL-CUI-PRO-001</field>
+            <field name="categ_id" ref="product_category_robinets_cuisine"/>
+            <field name="purchase_ok">False</field>
+            <field name="sale_ok">True</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">32.00</field>
+            <field name="list_price">85.00</field>
+            <field name="weight">1.50</field>
+            <field name="description">Robinet cuisine professionnel chromé avec douchette - Modèle SOPAL Pro</field>
+            <field name="tracking">none</field>
+        </record>
+        
+        <record id="product_robinet_douche_standard" model="product.product">
+            <field name="name">Robinet Douche Standard Chrome</field>
+            <field name="default_code">SOPAL-DOU-STD-001</field>
+            <field name="categ_id" ref="product_category_robinets_douche"/>
+            <field name="purchase_ok">False</field>
+            <field name="sale_ok">True</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">28.00</field>
+            <field name="list_price">75.00</field>
+            <field name="weight">1.10</field>
+            <field name="description">Robinet douche standard chromé - Modèle SOPAL Douche</field>
+            <field name="tracking">none</field>
+        </record>
+        
+        <record id="product_robinet_douche_thermostatique" model="product.product">
+            <field name="name">Robinet Douche Thermostatique Chrome</field>
+            <field name="default_code">SOPAL-DOU-THERMO-001</field>
+            <field name="categ_id" ref="product_category_robinets_douche"/>
+            <field name="purchase_ok">False</field>
+            <field name="sale_ok">True</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="standard_price">45.00</field>
+            <field name="list_price">120.00</field>
+            <field name="weight">1.80</field>
+            <field name="description">Robinet douche thermostatique chromé - Modèle SOPAL Thermo</field>
+            <field name="tracking">none</field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- PRIX FOURNISSEURS -->
+        <!-- ============================================ -->
+        
+        <!-- Prix fournisseurs - À configurer manuellement dans l'interface Odoo -->
+        <!-- Les prix fournisseurs seront ajoutés après l'installation via l'interface -->
+        
+        <!-- ============================================ -->
+        <!-- NOMENCLATURES DE PRODUCTION (BOM) -->
+        <!-- ============================================ -->
+        
+        <!-- BOM Robinet Lavabo Classic -->
+        <!-- Les BOM seront créés manuellement dans l'interface Odoo après l'installation -->
+        
+        
+        <!-- BOM Robinet Cuisine Standard -->
+        <!-- Les BOM seront créés manuellement dans l'interface Odoo après l'installation -->
+        
+    </data>
+</odoo>
+

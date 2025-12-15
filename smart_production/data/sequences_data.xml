@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Séquence pour les arrêts de production -->
+        <record id="sequence_production_stop" model="ir.sequence">
+            <field name="name">Production Stop Sequence</field>
+            <field name="code">production.stop</field>
+            <field name="prefix">STOP</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+
+        <!-- Séquence pour les défauts qualité -->
+        <record id="sequence_production_quality_issue" model="ir.sequence">
+            <field name="name">Production Quality Issue Sequence</field>
+            <field name="code">production.quality.issue</field>
+            <field name="prefix">QUAL</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="number_next">1</field>
+        </record>
+    </data>
+</odoo>
+

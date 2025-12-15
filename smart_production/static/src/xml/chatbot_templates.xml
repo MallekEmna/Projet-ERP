@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="smart_production.ChatbotWidget" owl="1">
+        <div class="smart_production_chatbot">
+            <div class="chatbot-header">
+                <h3>🤖 Assistant Production IA</h3>
+            </div>
+            <div class="chatbot-messages">
+                <t t-foreach="state.messages" t-as="message" t-key="message_index">
+                    <div t-attf-class="chatbot-message #{message.type}">
+                        <div class="chatbot-message-content" t-esc="message.content"/>
+                    </div>
+                </t>
+                <t t-if="state.isLoading">
+                    <div class="chatbot-message bot">
+                        <div class="chatbot-message-content">
+                            <span class="fa fa-spinner fa-spin"/> En cours de traitement...
+                        </div>
+                    </div>
+                </t>
+            </div>
+            <div class="chatbot-input-container">
+                <input 
+                    type="text" 
+                    class="chatbot-input" 
+                    t-model="state.inputValue"
+                    t-on-keypress="handleKeyPress"
+                    placeholder="Posez votre question..."
+                    t-att-disabled="state.isLoading"/>
+                <button 
+                    class="chatbot-send-button"
+                    t-on-click="sendMessage"
+                    t-att-disabled="state.isLoading or !state.inputValue.trim()">
+                    Envoyer
+                </button>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="smart_production.DashboardWidget" owl="1">
+        <div class="o_dashboard_view">
+            <h1>Dashboard Smart Production</h1>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="kpi_card">
+                        <h3>Score OEE Moyen</h3>
+                        <div class="kpi_value"><t t-esc="state.oeeScore.toFixed(1)"/>%</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi_card">
+                        <h3>Machines Actives</h3>
+                        <div class="kpi_value"><t t-esc="state.runningMachines"/>/<t t-esc="state.totalMachines"/></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi_card">
+                        <h3>Arrêts Aujourd'hui</h3>
+                        <div class="kpi_value"><t t-esc="state.stopsToday"/></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="kpi_card">
+                        <h3>Alertes Actives</h3>
+                        <div class="kpi_value"><t t-esc="state.activeAlerts"/></div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <h3>Arrêts par Machine (7 jours)</h3>
+                    <div id="stops_chart" class="chart_container"/>
+                </div>
+                <div class="col-md-6">
+                    <h3>OEE par Machine</h3>
+                    <div id="oee_chart" class="chart_container"/>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <h3>Alertes IA Récentes</h3>
+                    <div class="alerts_container">
+                        <t t-foreach="state.alerts" t-as="alert" t-key="alert_index">
+                            <div t-attf-class="alert-item #{alert.level}">
+                                <strong><t t-esc="alert.name"/></strong>
+                                <p><t t-esc="alert.message"/></p>
+                                <small><t t-esc="alert.date"/></small>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-12">
+                    <h3>Machines à Risque</h3>
+                    <div class="machines_container">
+                        <t t-foreach="state.riskMachines" t-as="machine" t-key="machine_index">
+                            <div t-attf-class="machine-risk-card #{machine.risk_level}">
+                                <div>
+                                    <strong><t t-esc="machine.name"/></strong>
+                                    <p>OEE: <t t-esc="machine.oee.toFixed(1)"/>% | Taux d'arrêt: <t t-esc="machine.stop_rate.toFixed(1)"/>%</p>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
+

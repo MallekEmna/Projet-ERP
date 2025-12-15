@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Tree View -->
+        <record id="view_production_machine_tree" model="ir.ui.view">
+            <field name="name">production.machine.tree</field>
+            <field name="model">production.machine</field>
+            <field name="arch" type="xml">
+                <list string="Machines" decoration-danger="risk_level=='critical'" decoration-warning="risk_level=='high'">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="state" widget="badge" decoration-success="state=='running'" decoration-info="state=='idle'" decoration-muted="state=='stopped'"/>
+                    <field name="oee_score" widget="progressbar"/>
+                    <field name="stop_rate"/>
+                    <field name="risk_level" widget="badge" decoration-danger="risk_level=='critical'" decoration-warning="risk_level=='high'"/>
+                    <field name="total_stops"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="view_production_machine_form" model="ir.ui.view">
+            <field name="name">production.machine.form</field>
+            <field name="model">production.machine</field>
+            <field name="arch" type="xml">
+                <form string="Machine">
+                    <header>
+                        <button name="action_start_machine" string="Démarrer" type="object" class="oe_highlight" invisible="state != 'idle'"/>
+                        <button name="action_stop_machine" string="Arrêter" type="object" invisible="state != 'running'"/>
+                        <button name="action_maintenance" string="Maintenance" type="object" invisible="state == 'maintenance'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="idle,running,stopped"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="action" name="%(smart_production.action_production_stop)d" icon="fa-stop-circle" context="{'default_machine_id': id, 'search_default_machine_id': id}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value"><field name="total_stops"/></span>
+                                    <span class="o_stat_text">Arrêts</span>
+                                </div>
+                            </button>
+                            <button class="oe_stat_button" type="action" name="%(smart_production.action_production_quality_issue)d" icon="fa-exclamation-triangle" context="{'default_machine_id': id, 'search_default_machine_id': id}">
+                                <div class="o_stat_info">
+                                    <span class="o_stat_value"><field name="quality_issue_count"/></span>
+                                    <span class="o_stat_text">Défauts Qualité</span>
+                                </div>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="state"/>
+                                <field name="risk_level" widget="badge"/>
+                            </group>
+                            <group>
+                                <field name="machine_type"/>
+                                <field name="manufacturer"/>
+                                <field name="model"/>
+                                <field name="serial_number"/>
+                                <field name="installation_date"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Métriques OEE" name="oee">
+                                <group>
+                                    <group string="Disponibilité">
+                                        <field name="availability_rate" widget="progressbar"/>
+                                        <field name="total_stop_duration"/>
+                                    </group>
+                                    <group string="Performance">
+                                        <field name="performance_rate" widget="progressbar"/>
+                                    </group>
+                                    <group string="Qualité">
+                                        <field name="quality_rate" widget="progressbar"/>
+                                    </group>
+                                    <group string="OEE Global">
+                                        <field name="oee_score" widget="progressbar"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Arrêts" name="stops">
+                                <field name="stop_ids" nolabel="1">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="date_start"/>
+                                        <field name="date_end"/>
+                                        <field name="duration"/>
+                                        <field name="stop_type"/>
+                                        <field name="cause"/>
+                                        <field name="state"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Défauts Qualité" name="quality">
+                                <field name="quality_issue_ids" nolabel="1">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="date"/>
+                                        <field name="defect_type"/>
+                                        <field name="severity"/>
+                                        <field name="defect_quantity"/>
+                                        <field name="state"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Maintenance" name="maintenance">
+                                <group>
+                                    <field name="last_maintenance_date"/>
+                                    <field name="next_maintenance_date"/>
+                                </group>
+                            </page>
+                            <page string="Notes" name="notes">
+                                <field name="notes" placeholder="Notes et commentaires..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Kanban View -->
+        <record id="view_production_machine_kanban" model="ir.ui.view">
+            <field name="name">production.machine.kanban</field>
+            <field name="model">production.machine</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state" class="o_kanban_mobile">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="state"/>
+                    <field name="oee_score"/>
+                    <field name="risk_level"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="code"/> - <field name="name"/>
+                                            </strong>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <div>
+                                            <span>OEE: </span>
+                                            <field name="oee_score" widget="progressbar"/>
+                                        </div>
+                                        <div>
+                                            <span>Risque: </span>
+                                            <field name="risk_level" widget="badge"/>
+                                        </div>
+                                        <div>
+                                            <span>Arrêts: </span>
+                                            <field name="total_stops"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_production_machine_search" model="ir.ui.view">
+            <field name="name">production.machine.search</field>
+            <field name="model">production.machine</field>
+            <field name="arch" type="xml">
+                <search string="Machines">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="machine_type"/>
+                    <filter string="En fonctionnement" name="running" domain="[('state', '=', 'running')]"/>
+                    <filter string="Arrêtées" name="stopped" domain="[('state', '=', 'stopped')]"/>
+                    <filter string="À risque élevé" name="high_risk" domain="[('risk_level', 'in', ['high', 'critical'])]"/>
+                    <separator/>
+                    <filter string="Archivées" name="inactive" domain="[('active', '=', False)]"/>
+                    <group expand="0" string="Grouper par">
+                        <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Niveau de Risque" name="group_risk" context="{'group_by': 'risk_level'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_production_machine" model="ir.actions.act_window">
+            <field name="name">Machines</field>
+            <field name="res_model">production.machine</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="context">{'search_default_running': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créez votre première machine de production
+                </p>
+                <p>
+                    Les machines permettent de suivre les performances, les arrêts et la qualité de production.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
+

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Règles IA par défaut -->
+        
+        <!-- Règle: Machine à risque élevé (OEE faible) -->
+        <record id="rule_machine_low_oee" model="production.ai.rule">
+            <field name="name">Machine avec OEE faible</field>
+            <field name="description">Alerte si le score OEE d'une machine est inférieur à 70%</field>
+            <field name="active">True</field>
+            <field name="priority">10</field>
+            <field name="rule_type">machine_risk</field>
+            <field name="condition_type">oee_score</field>
+            <field name="operator">&lt;</field>
+            <field name="threshold_value">70.0</field>
+            <field name="time_period_days">30</field>
+            <field name="alert_level">warning</field>
+            <field name="alert_message">La machine {machine.name} a un score OEE de {machine.oee_score}%, ce qui est en dessous du seuil recommandé de 70%.</field>
+            <field name="recommendation">Analyser les causes de la baisse de performance: arrêts fréquents, problèmes qualité, ou temps de cycle élevés. Mettre en place des actions correctives.</field>
+        </record>
+
+        <!-- Règle: Taux d'arrêt élevé -->
+        <record id="rule_machine_high_stop_rate" model="production.ai.rule">
+            <field name="name">Taux d'arrêt élevé</field>
+            <field name="description">Alerte si le taux d'arrêt d'une machine dépasse 10% sur 30 jours</field>
+            <field name="active">True</field>
+            <field name="priority">9</field>
+            <field name="rule_type">stop_alert</field>
+            <field name="condition_type">stop_rate</field>
+            <field name="operator">&gt;</field>
+            <field name="threshold_value">10.0</field>
+            <field name="time_period_days">30</field>
+            <field name="alert_level">warning</field>
+            <field name="alert_message">La machine {machine.name} a un taux d'arrêt de {machine.stop_rate}%, ce qui dépasse le seuil de 10%.</field>
+            <field name="recommendation">Analyser les causes récurrentes des arrêts. Planifier une maintenance préventive si nécessaire.</field>
+        </record>
+
+        <!-- Règle: Nombre d'arrêts élevé -->
+        <record id="rule_machine_many_stops" model="production.ai.rule">
+            <field name="name">Nombre d'arrêts élevé (7 jours)</field>
+            <field name="description">Alerte si une machine a plus de 5 arrêts sur 7 jours</field>
+            <field name="active">True</field>
+            <field name="priority">8</field>
+            <field name="rule_type">stop_alert</field>
+            <field name="condition_type">stop_count</field>
+            <field name="operator">&gt;</field>
+            <field name="threshold_value">5.0</field>
+            <field name="time_period_days">7</field>
+            <field name="alert_level">error</field>
+            <field name="alert_message">La machine {machine.name} a enregistré {count} arrêts au cours des 7 derniers jours, ce qui indique un problème récurrent.</field>
+            <field name="recommendation">Intervention urgente requise. Analyser les causes communes et mettre en place des actions correctives immédiates.</field>
+        </record>
+
+        <!-- Règle: Qualité faible -->
+        <record id="rule_machine_low_quality" model="production.ai.rule">
+            <field name="name">Taux de qualité faible</field>
+            <field name="description">Alerte si le taux de qualité d'une machine est inférieur à 95%</field>
+            <field name="active">True</field>
+            <field name="priority">7</field>
+            <field name="rule_type">quality_alert</field>
+            <field name="condition_type">quality_rate</field>
+            <field name="operator">&lt;</field>
+            <field name="threshold_value">95.0</field>
+            <field name="time_period_days">30</field>
+            <field name="alert_level">warning</field>
+            <field name="alert_message">La machine {machine.name} a un taux de qualité de {machine.quality_rate}%, en dessous du seuil de 95%.</field>
+            <field name="recommendation">Renforcer les contrôles qualité. Analyser les types de défauts récurrents et mettre en place des actions préventives.</field>
+        </record>
+
+        <!-- Règle: Efficacité ordre faible -->
+        <record id="rule_order_low_efficiency" model="production.ai.rule">
+            <field name="name">Efficacité ordre faible</field>
+            <field name="description">Alerte si l'efficacité d'un ordre de production est inférieure à 80%</field>
+            <field name="active">True</field>
+            <field name="priority">6</field>
+            <field name="rule_type">efficiency_alert</field>
+            <field name="condition_type">efficiency_rate</field>
+            <field name="operator">&lt;</field>
+            <field name="threshold_value">80.0</field>
+            <field name="time_period_days">0</field>
+            <field name="alert_level">info</field>
+            <field name="alert_message">L'ordre de production {order.name} a une efficacité de {order.efficiency_rate}%, en dessous de l'objectif de 80%.</field>
+            <field name="recommendation">Analyser les causes du retard: arrêts fréquents, problèmes de matière première, ou temps de cycle élevés.</field>
+        </record>
+
+        <!-- Règle: Retard de livraison -->
+        <record id="rule_order_delay" model="production.ai.rule">
+            <field name="name">Retard de livraison</field>
+            <field name="description">Alerte si un ordre de production a un retard de plus de 2 jours</field>
+            <field name="active">True</field>
+            <field name="priority">5</field>
+            <field name="rule_type">efficiency_alert</field>
+            <field name="condition_type">delay_days</field>
+            <field name="operator">&gt;</field>
+            <field name="threshold_value">2.0</field>
+            <field name="time_period_days">0</field>
+            <field name="alert_level">error</field>
+            <field name="alert_message">L'ordre de production {order.name} a un retard de {order.delay_days} jours par rapport à la date planifiée.</field>
+            <field name="recommendation">Prioriser cet ordre. Analyser les causes du retard et ajuster le planning si nécessaire.</field>
+        </record>
+
+    </data>
+</odoo>
+

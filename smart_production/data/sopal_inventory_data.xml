@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- ============================================ -->
+        <!-- DONNÉES INVENTORY - RECEIPTS ET DELIVERIES -->
+        <!-- Compatible Odoo 18 -->
+        <!-- ============================================ -->
+        
+        <!-- Note: Les stock.picking nécessitent des picking_type_id, locations et moves -->
+        <!-- On utilise les types et locations par défaut d'Odoo -->
+        
+        <!-- ============================================ -->
+        <!-- RECEIPTS (Réceptions) -->
+        <!-- ============================================ -->
+        
+        <!-- Réception Matière Première - Laiton -->
+        <record id="stock_picking_receipt_laiton_001" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_in"/>
+            <field name="location_id" ref="stock.stock_location_suppliers"/>
+            <field name="location_dest_id" ref="stock.stock_location_stock"/>
+            <field name="partner_id" ref="smart_production.res_partner_supplier_laiton"/>
+            <field name="scheduled_date">2024-12-10 08:00:00</field>
+            <field name="date_deadline">2024-12-10 17:00:00</field>
+            <field name="state">done</field>
+            <field name="note">Réception de matière première pour production robinets</field>
+        </record>
+        
+        <record id="stock_move_receipt_laiton_001" model="stock.move">
+            <field name="picking_id" ref="stock_picking_receipt_laiton_001"/>
+            <field name="name">Laiton Brut - Barres</field>
+            <field name="product_id" ref="smart_production.product_laiton_brut"/>
+            <field name="product_uom" ref="uom.product_uom_kgm"/>
+            <field name="product_uom_qty">500.0</field>
+            <field name="location_id" ref="stock.stock_location_suppliers"/>
+            <field name="location_dest_id" ref="stock.stock_location_stock"/>
+            <field name="state">done</field>
+        </record>
+        
+        <!-- Réception Composants - Cartouches -->
+        <record id="stock_picking_receipt_cartouches_001" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_in"/>
+            <field name="location_id" ref="stock.stock_location_suppliers"/>
+            <field name="location_dest_id" ref="stock.stock_location_stock"/>
+            <field name="partner_id" ref="smart_production.res_partner_supplier_joints"/>
+            <field name="scheduled_date">2024-12-11 09:00:00</field>
+            <field name="date_deadline">2024-12-11 16:00:00</field>
+            <field name="state">done</field>
+            <field name="note">Réception de cartouches pour robinets</field>
+        </record>
+        
+        <record id="stock_move_receipt_cartouches_001" model="stock.move">
+            <field name="picking_id" ref="stock_picking_receipt_cartouches_001"/>
+            <field name="name">Cartouche Mélangeur Standard</field>
+            <field name="product_id" ref="smart_production.product_cartouche_melangeur"/>
+            <field name="product_uom" ref="uom.product_uom_unit"/>
+            <field name="product_uom_qty">200.0</field>
+            <field name="location_id" ref="stock.stock_location_suppliers"/>
+            <field name="location_dest_id" ref="stock.stock_location_stock"/>
+            <field name="state">done</field>
+        </record>
+        
+        <!-- Réception Matière Première - Chrome -->
+        <record id="stock_picking_receipt_chrome_001" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_in"/>
+            <field name="location_id" ref="stock.stock_location_suppliers"/>
+            <field name="location_dest_id" ref="stock.stock_location_stock"/>
+            <field name="partner_id" ref="smart_production.res_partner_supplier_laiton"/>
+            <field name="scheduled_date">2024-12-12 08:30:00</field>
+            <field name="date_deadline">2024-12-12 17:00:00</field>
+            <field name="state">done</field>
+            <field name="note">Réception de matière première pour chromage</field>
+        </record>
+        
+        <record id="stock_move_receipt_chrome_001" model="stock.move">
+            <field name="picking_id" ref="stock_picking_receipt_chrome_001"/>
+            <field name="name">Solution de Chromage</field>
+            <field name="product_id" ref="smart_production.product_chrome_solution"/>
+            <field name="product_uom" ref="uom.product_uom_litre"/>
+            <field name="product_uom_qty">100.0</field>
+            <field name="location_id" ref="stock.stock_location_suppliers"/>
+            <field name="location_dest_id" ref="stock.stock_location_stock"/>
+            <field name="state">done</field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- DELIVERIES (Livraisons) -->
+        <!-- ============================================ -->
+        
+        <!-- Livraison Robinet Lavabo Classic -->
+        <record id="stock_picking_delivery_lavabo_001" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_out"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_customers"/>
+            <field name="partner_id" ref="smart_production.res_partner_customer_distributeur1"/>
+            <field name="scheduled_date">2024-12-13 10:00:00</field>
+            <field name="date_deadline">2024-12-13 16:00:00</field>
+            <field name="state">done</field>
+            <field name="note">Livraison robinets lavabo - Commande client</field>
+        </record>
+        
+        <record id="stock_move_delivery_lavabo_001" model="stock.move">
+            <field name="picking_id" ref="stock_picking_delivery_lavabo_001"/>
+            <field name="name">Robinet Lavabo Classic</field>
+            <field name="product_id" ref="smart_production.product_robinet_lavabo_classic"/>
+            <field name="product_uom" ref="uom.product_uom_unit"/>
+            <field name="product_uom_qty">45.0</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_customers"/>
+            <field name="state">done</field>
+        </record>
+        
+        <!-- Livraison Robinet Cuisine Standard -->
+        <record id="stock_picking_delivery_cuisine_001" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_out"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_customers"/>
+            <field name="partner_id" ref="smart_production.res_partner_customer_distributeur2"/>
+            <field name="scheduled_date">2024-12-14 09:00:00</field>
+            <field name="date_deadline">2024-12-14 15:00:00</field>
+            <field name="state">done</field>
+            <field name="note">Livraison robinets cuisine - Commande client</field>
+        </record>
+        
+        <record id="stock_move_delivery_cuisine_001" model="stock.move">
+            <field name="picking_id" ref="stock_picking_delivery_cuisine_001"/>
+            <field name="name">Robinet Cuisine Standard</field>
+            <field name="product_id" ref="smart_production.product_robinet_cuisine_standard"/>
+            <field name="product_uom" ref="uom.product_uom_unit"/>
+            <field name="product_uom_qty">28.0</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_customers"/>
+            <field name="state">done</field>
+        </record>
+        
+        <!-- Livraison Robinet Douche Standard -->
+        <record id="stock_picking_delivery_douche_001" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_out"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_customers"/>
+            <field name="partner_id" ref="smart_production.res_partner_customer_distributeur1"/>
+            <field name="scheduled_date">2024-12-15 11:00:00</field>
+            <field name="date_deadline">2024-12-15 17:00:00</field>
+            <field name="state">done</field>
+            <field name="note">Livraison robinets douche - Commande client</field>
+        </record>
+        
+        <record id="stock_move_delivery_douche_001" model="stock.move">
+            <field name="picking_id" ref="stock_picking_delivery_douche_001"/>
+            <field name="name">Robinet Douche Standard</field>
+            <field name="product_id" ref="smart_production.product_robinet_douche_standard"/>
+            <field name="product_uom" ref="uom.product_uom_unit"/>
+            <field name="product_uom_qty">35.0</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_customers"/>
+            <field name="state">done</field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- MANUFACTURING TRANSFERS (Transfers internes) -->
+        <!-- ============================================ -->
+        
+        <!-- Transfert vers Production -->
+        <record id="stock_picking_manufacturing_001" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_internal"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_stock"/>
+            <field name="scheduled_date">2024-12-10 07:00:00</field>
+            <field name="date_deadline">2024-12-10 08:00:00</field>
+            <field name="state">done</field>
+            <field name="note">Transfert matière première vers ligne de production</field>
+        </record>
+        
+        <record id="stock_move_manufacturing_laiton_001" model="stock.move">
+            <field name="picking_id" ref="stock_picking_manufacturing_001"/>
+            <field name="name">Laiton Brut - Barres</field>
+            <field name="product_id" ref="smart_production.product_laiton_brut"/>
+            <field name="product_uom" ref="uom.product_uom_kgm"/>
+            <field name="product_uom_qty">100.0</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_stock"/>
+            <field name="state">done</field>
+        </record>
+        
+        <!-- Transfert Produits Finis -->
+        <record id="stock_picking_manufacturing_finished_001" model="stock.picking">
+            <field name="picking_type_id" ref="stock.picking_type_internal"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_stock"/>
+            <field name="scheduled_date">2024-12-12 16:00:00</field>
+            <field name="date_deadline">2024-12-12 17:00:00</field>
+            <field name="state">done</field>
+            <field name="note">Transfert produits finis depuis production</field>
+        </record>
+        
+        <record id="stock_move_manufacturing_finished_001" model="stock.move">
+            <field name="picking_id" ref="stock_picking_manufacturing_finished_001"/>
+            <field name="name">Robinet Lavabo Classic</field>
+            <field name="product_id" ref="smart_production.product_robinet_lavabo_classic"/>
+            <field name="product_uom" ref="uom.product_uom_unit"/>
+            <field name="product_uom_qty">48.0</field>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="location_dest_id" ref="stock.stock_location_stock"/>
+            <field name="state">done</field>
+        </record>
+        
+    </data>
+</odoo>
+
+

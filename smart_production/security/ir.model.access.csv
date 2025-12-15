@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_production_machine_user,production.machine.user,model_production_machine,base.group_user,1,1,1,1
+access_production_machine_manager,production.machine.manager,model_production_machine,base.group_system,1,1,1,1
+access_production_stop_user,production.stop.user,model_production_stop,base.group_user,1,1,1,1
+access_production_stop_manager,production.stop.manager,model_production_stop,base.group_system,1,1,1,1
+access_production_quality_issue_user,production.quality.issue.user,model_production_quality_issue,base.group_user,1,1,1,1
+access_production_quality_issue_manager,production.quality.issue.manager,model_production_quality_issue,base.group_system,1,1,1,1
+access_production_ai_rule_user,production.ai.rule.user,model_production_ai_rule,base.group_user,1,0,0,0
+access_production_ai_rule_manager,production.ai.rule.manager,model_production_ai_rule,base.group_system,1,1,1,1
+access_production_ai_alert_user,production.ai.alert.user,model_production_ai_alert,base.group_user,1,1,0,0
+access_production_ai_alert_manager,production.ai.alert.manager,model_production_ai_alert,base.group_system,1,1,1,1
+access_production_chatbot_service_user,production.chatbot.service.user,model_production_chatbot_service,base.group_user,1,0,0,0
+

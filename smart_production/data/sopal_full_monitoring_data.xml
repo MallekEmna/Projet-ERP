@@ -1,0 +1,856 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <!-- ============================================ -->
+        <!-- DONNÉES COMPLÈTES POUR MONITORING - Odoo 18 -->
+        <!-- Historique de 30 jours pour remplir les visuels -->
+        <!-- ============================================ -->
+        
+        <!-- ============================================ -->
+        <!-- NOTE: Les ordres de production sont créés dans sopal_complete_test_data.xml -->
+        <!-- Ce fichier contient uniquement les arrêts, défauts qualité et alertes -->
+        <!-- ============================================ -->
+        
+        <!-- ============================================ -->
+        <!-- ARRÊTS DE PRODUCTION (30 derniers jours) -->
+        <!-- ============================================ -->
+        
+        <!-- Arrêts Moulage 1 -->
+        <record id="stop_mold01_001" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_molding_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-15 10:30:00</field>
+            <field name="date_end">2024-11-15 11:15:00</field>
+            <field name="stop_type">maintenance</field>
+            <field name="cause">Maintenance préventive - Nettoyage et vérification</field>
+            <field name="state">done</field>
+            <field name="impact_level">low</field>
+        </record>
+        
+        <record id="stop_mold01_002" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_molding_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-16 14:00:00</field>
+            <field name="date_end">2024-11-16 15:30:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Panne système hydraulique - Remplacement joint</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <record id="stop_mold01_003" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_molding_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-22 09:00:00</field>
+            <field name="date_end">2024-11-22 09:45:00</field>
+            <field name="stop_type">planned</field>
+            <field name="cause">Changement de série - Réglage machine</field>
+            <field name="state">done</field>
+            <field name="impact_level">low</field>
+        </record>
+        
+        <record id="stop_mold01_004" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_molding_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-29 13:20:00</field>
+            <field name="date_end">2024-11-29 14:10:00</field>
+            <field name="stop_type">material</field>
+            <field name="cause">Rupture de stock laiton - Attente livraison</field>
+            <field name="state">done</field>
+            <field name="impact_level">medium</field>
+        </record>
+        
+        <record id="stop_mold01_005" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_molding_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-12-07 11:00:00</field>
+            <field name="date_end">2024-12-07 12:30:00</field>
+            <field name="stop_type">quality</field>
+            <field name="cause">Contrôle qualité - Vérification lot suspect</field>
+            <field name="state">done</field>
+            <field name="impact_level">medium</field>
+        </record>
+        
+        <!-- Arrêts Moulage 2 -->
+        <record id="stop_mold02_001" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_molding_02"/>
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="date_start">2024-11-16 15:00:00</field>
+            <field name="date_end">2024-11-16 16:20:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Défaillance système de refroidissement</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <record id="stop_mold02_002" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_molding_02"/>
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="date_start">2024-11-24 10:30:00</field>
+            <field name="date_end">2024-11-24 11:00:00</field>
+            <field name="stop_type">planned</field>
+            <field name="cause">Nettoyage entre séries</field>
+            <field name="state">done</field>
+            <field name="impact_level">low</field>
+        </record>
+        
+        <record id="stop_mold02_003" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_molding_02"/>
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="date_start">2024-12-06 14:15:00</field>
+            <field name="date_end">2024-12-06 15:45:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Panne électrique - Remplacement composant</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <!-- Arrêts Usinage 1 -->
+        <record id="stop_cnc01_001" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="date_start">2024-11-17 09:30:00</field>
+            <field name="date_end">2024-11-17 10:00:00</field>
+            <field name="stop_type">planned</field>
+            <field name="cause">Changement d'outil pour nouveau modèle</field>
+            <field name="state">done</field>
+            <field name="impact_level">low</field>
+        </record>
+        
+        <record id="stop_cnc01_002" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="date_start">2024-11-18 14:00:00</field>
+            <field name="date_end">2024-11-18 16:30:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Casse d'outil de perçage - Remplacement nécessaire</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <record id="stop_cnc01_003" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_design_1"/>
+            <field name="date_start">2024-11-18 11:00:00</field>
+            <field name="date_end">2024-11-18 11:30:00</field>
+            <field name="stop_type">maintenance</field>
+            <field name="cause">Maintenance préventive - Lubrification</field>
+            <field name="state">done</field>
+            <field name="impact_level">low</field>
+        </record>
+        
+        <record id="stop_cnc01_004" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-22 13:00:00</field>
+            <field name="date_end">2024-11-22 13:45:00</field>
+            <field name="stop_type">unplanned</field>
+            <field name="cause">Problème de programmation CNC - Correction nécessaire</field>
+            <field name="state">done</field>
+            <field name="impact_level">medium</field>
+        </record>
+        
+        <record id="stop_cnc01_005" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-29 15:00:00</field>
+            <field name="date_end">2024-11-29 16:00:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Panne système de refroidissement outil</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <!-- Arrêts supplémentaires pour créer une machine à RISQUE CRITIQUE -->
+        <!-- Machine Usinage 1 - Machine à risque avec nombreux arrêts récents -->
+        <record id="stop_cnc01_006" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-12-01 08:00:00</field>
+            <field name="date_end">2024-12-01 10:30:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Panne majeure - Défaillance axe X - Remplacement moteur</field>
+            <field name="state">done</field>
+            <field name="impact_level">critical</field>
+        </record>
+        
+        <record id="stop_cnc01_007" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="date_start">2024-12-03 11:00:00</field>
+            <field name="date_end">2024-12-03 13:15:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Casse outil de perçage - Dommages sur pièce</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <record id="stop_cnc01_008" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="date_start">2024-12-05 14:00:00</field>
+            <field name="date_end">2024-12-05 15:45:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Problème électrique - Court-circuit dans le panneau</field>
+            <field name="state">done</field>
+            <field name="impact_level">critical</field>
+        </record>
+        
+        <record id="stop_cnc01_009" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-12-08 09:30:00</field>
+            <field name="date_end">2024-12-08 11:00:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Défaillance système de lubrification - Usure excessive</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <record id="stop_cnc01_010" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="date_start">2024-12-10 13:00:00</field>
+            <field name="date_end">2024-12-10 14:30:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Panne capteur de position - Erreurs de précision</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <record id="stop_cnc01_011" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="date_start">2024-12-12 10:00:00</field>
+            <field name="date_end">2024-12-12 12:00:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Surchauffe moteur principal - Arrêt d'urgence</field>
+            <field name="state">done</field>
+            <field name="impact_level">critical</field>
+        </record>
+        
+        <!-- Arrêts Usinage 2 -->
+        <record id="stop_cnc02_001" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_machining_02"/>
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="date_start">2024-11-19 10:00:00</field>
+            <field name="date_end">2024-11-19 10:30:00</field>
+            <field name="stop_type">planned</field>
+            <field name="cause">Changement d'outil</field>
+            <field name="state">done</field>
+            <field name="impact_level">low</field>
+        </record>
+        
+        <record id="stop_cnc02_002" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_machining_02"/>
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="date_start">2024-11-23 14:30:00</field>
+            <field name="date_end">2024-11-23 16:00:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Problème mécanique - Vérification nécessaire</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <!-- Arrêts Polissage 1 -->
+        <record id="stop_pol01_001" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_polishing_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-15 13:00:00</field>
+            <field name="date_end">2024-11-15 13:45:00</field>
+            <field name="stop_type">material</field>
+            <field name="cause">Rupture de stock - Attente livraison abrasifs</field>
+            <field name="state">done</field>
+            <field name="impact_level">medium</field>
+        </record>
+        
+        <record id="stop_pol01_002" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_polishing_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="date_start">2024-11-16 11:00:00</field>
+            <field name="date_end">2024-11-16 12:00:00</field>
+            <field name="stop_type">maintenance</field>
+            <field name="cause">Maintenance préventive - Changement disques</field>
+            <field name="state">done</field>
+            <field name="impact_level">low</field>
+        </record>
+        
+        <record id="stop_pol01_003" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_polishing_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-22 15:00:00</field>
+            <field name="date_end">2024-11-22 16:30:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Panne système de rotation - Réparation</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <record id="stop_pol01_004" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_polishing_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-29 10:00:00</field>
+            <field name="date_end">2024-11-29 10:30:00</field>
+            <field name="stop_type">quality</field>
+            <field name="cause">Contrôle qualité - Vérification finition</field>
+            <field name="state">done</field>
+            <field name="impact_level">low</field>
+        </record>
+        
+        <!-- Arrêts Polissage 2 -->
+        <record id="stop_pol02_001" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_polishing_02"/>
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="date_start">2024-11-17 11:30:00</field>
+            <field name="date_end">2024-11-17 13:00:00</field>
+            <field name="stop_type">maintenance</field>
+            <field name="cause">Maintenance préventive programmée</field>
+            <field name="state">done</field>
+            <field name="impact_level">medium</field>
+        </record>
+        
+        <record id="stop_pol02_002" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_polishing_02"/>
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="date_start">2024-11-24 14:00:00</field>
+            <field name="date_end">2024-11-24 15:30:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Panne système de convoyage</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <!-- Arrêts Assemblage 1 -->
+        <record id="stop_ass01_001" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_assembly_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_design_1"/>
+            <field name="date_start">2024-11-18 14:00:00</field>
+            <field name="date_end">2024-11-18 15:00:00</field>
+            <field name="stop_type">material</field>
+            <field name="cause">Rupture de stock - Attente livraison cartouches</field>
+            <field name="state">done</field>
+            <field name="impact_level">medium</field>
+        </record>
+        
+        <record id="stop_ass01_002" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_assembly_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="date_start">2024-11-19 13:00:00</field>
+            <field name="date_end">2024-11-19 13:30:00</field>
+            <field name="stop_type">quality</field>
+            <field name="cause">Contrôle qualité - Vérification lot</field>
+            <field name="state">done</field>
+            <field name="impact_level">low</field>
+        </record>
+        
+        <record id="stop_ass01_003" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_assembly_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-22 11:00:00</field>
+            <field name="date_end">2024-11-22 12:30:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Panne système de vissage automatique</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <record id="stop_ass01_004" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_assembly_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-29 11:30:00</field>
+            <field name="date_end">2024-11-29 12:00:00</field>
+            <field name="stop_type">planned</field>
+            <field name="cause">Changement de série - Réglage</field>
+            <field name="state">done</field>
+            <field name="impact_level">low</field>
+        </record>
+        
+        <!-- Arrêts Assemblage 2 -->
+        <record id="stop_ass02_001" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_assembly_02"/>
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="date_start">2024-11-17 15:00:00</field>
+            <field name="date_end">2024-11-17 16:00:00</field>
+            <field name="stop_type">material</field>
+            <field name="cause">Manque de joints - Attente livraison</field>
+            <field name="state">done</field>
+            <field name="impact_level">medium</field>
+        </record>
+        
+        <record id="stop_ass02_002" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_assembly_02"/>
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="date_start">2024-11-23 10:00:00</field>
+            <field name="date_end">2024-11-23 11:30:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Panne système de montage</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <!-- Arrêts Test 1 -->
+        <record id="stop_test01_001" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_test_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-15 15:00:00</field>
+            <field name="date_end">2024-11-15 15:30:00</field>
+            <field name="stop_type">maintenance</field>
+            <field name="cause">Maintenance préventive - Vérification système pression</field>
+            <field name="state">done</field>
+            <field name="impact_level">low</field>
+        </record>
+        
+        <record id="stop_test01_002" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_test_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="date_start">2024-11-16 16:30:00</field>
+            <field name="date_end">2024-11-16 17:00:00</field>
+            <field name="stop_type">quality</field>
+            <field name="cause">Contrôle qualité approfondi - Lot suspect</field>
+            <field name="state">done</field>
+            <field name="impact_level">low</field>
+        </record>
+        
+        <!-- Arrêts Test 2 -->
+        <record id="stop_test02_001" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_test_02"/>
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="date_start">2024-11-17 16:00:00</field>
+            <field name="date_end">2024-11-17 16:45:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Panne système de test - Réparation</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <!-- Arrêts Finition 1 -->
+        <record id="stop_fin01_001" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_finishing_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_design_1"/>
+            <field name="date_start">2024-11-18 15:30:00</field>
+            <field name="date_end">2024-11-18 17:00:00</field>
+            <field name="stop_type">material</field>
+            <field name="cause">Rupture de stock - Attente livraison solution chromage</field>
+            <field name="state">done</field>
+            <field name="impact_level">medium</field>
+        </record>
+        
+        <record id="stop_fin01_002" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_finishing_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="date_start">2024-11-19 14:00:00</field>
+            <field name="date_end">2024-11-19 15:30:00</field>
+            <field name="stop_type">maintenance</field>
+            <field name="cause">Maintenance préventive - Nettoyage bain chromage</field>
+            <field name="state">done</field>
+            <field name="impact_level">medium</field>
+        </record>
+        
+        <record id="stop_fin01_003" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_finishing_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-22 16:00:00</field>
+            <field name="date_end">2024-11-22 17:30:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Panne système de chromage - Réparation</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <!-- Arrêts Finition 2 -->
+        <record id="stop_fin02_001" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_finishing_02"/>
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="date_start">2024-11-23 11:30:00</field>
+            <field name="date_end">2024-11-23 13:00:00</field>
+            <field name="stop_type">maintenance</field>
+            <field name="cause">Maintenance préventive - Ligne émaillage</field>
+            <field name="state">done</field>
+            <field name="impact_level">medium</field>
+        </record>
+        
+        <!-- Arrêts Emballage 1 -->
+        <record id="stop_pack01_001" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_packaging_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="date_start">2024-11-15 16:00:00</field>
+            <field name="date_end">2024-11-15 16:30:00</field>
+            <field name="stop_type">material</field>
+            <field name="cause">Rupture de stock - Attente livraison cartons</field>
+            <field name="state">done</field>
+            <field name="impact_level">low</field>
+        </record>
+        
+        <record id="stop_pack01_002" model="production.stop">
+            <field name="machine_id" ref="sopal_machine_packaging_01"/>
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="date_start">2024-11-24 16:00:00</field>
+            <field name="date_end">2024-11-24 16:45:00</field>
+            <field name="stop_type">breakdown</field>
+            <field name="cause">Panne système d'emballage automatique</field>
+            <field name="state">done</field>
+            <field name="impact_level">high</field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- DÉFAUTS QUALITÉ (30 derniers jours) -->
+        <!-- ============================================ -->
+        
+        <!-- Défauts pour Ordre 1 -->
+        <record id="qual_001" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="date">2024-11-15 14:00:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">high</field>
+            <field name="defect_quantity">2</field>
+            <field name="description">Diamètre du filetage incorrect - 2 unités rejetées</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <record id="qual_002" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="machine_id" ref="sopal_machine_polishing_01"/>
+            <field name="date">2024-11-15 16:00:00</field>
+            <field name="defect_type">surface</field>
+            <field name="severity">medium</field>
+            <field name="defect_quantity">1</field>
+            <field name="description">Rayures sur la surface chromée - 1 unité à retoucher</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <!-- Défauts pour Ordre 2 -->
+        <record id="qual_003" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="machine_id" ref="sopal_machine_molding_02"/>
+            <field name="date">2024-11-16 10:00:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">medium</field>
+            <field name="defect_quantity">1</field>
+            <field name="description">Défaut de perçage - 1 unité à corriger</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <!-- Défauts pour Ordre 3 -->
+        <record id="qual_004" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="machine_id" ref="sopal_machine_assembly_02"/>
+            <field name="date">2024-11-17 15:00:00</field>
+            <field name="defect_type">functionality</field>
+            <field name="severity">critical</field>
+            <field name="defect_quantity">1</field>
+            <field name="description">Fuite au niveau du joint - 1 unité défectueuse</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <record id="qual_005" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="machine_id" ref="sopal_machine_packaging_01"/>
+            <field name="date">2024-11-17 17:00:00</field>
+            <field name="defect_type">packaging</field>
+            <field name="severity">low</field>
+            <field name="defect_quantity">3</field>
+            <field name="description">Cartons endommagés - 3 unités à réemballer</field>
+            <field name="state">resolved</field>
+        </record>
+        
+        <!-- Défauts pour Ordre 4 -->
+        <record id="qual_006" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_design_1"/>
+            <field name="machine_id" ref="sopal_machine_finishing_01"/>
+            <field name="date">2024-11-18 16:00:00</field>
+            <field name="defect_type">color</field>
+            <field name="severity">medium</field>
+            <field name="defect_quantity">2</field>
+            <field name="description">Nuance de chrome différente - 2 unités non conformes</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <!-- Défauts pour Ordre 5 -->
+        <record id="qual_007" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="machine_id" ref="sopal_machine_machining_02"/>
+            <field name="date">2024-11-19 11:00:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">high</field>
+            <field name="defect_quantity">1</field>
+            <field name="description">Filetage incorrect - 1 unité rejetée</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <!-- Défauts pour Ordre 6 -->
+        <record id="qual_008" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="machine_id" ref="sopal_machine_molding_01"/>
+            <field name="date">2024-11-22 10:00:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">medium</field>
+            <field name="defect_quantity">2</field>
+            <field name="description">Dimensions du corps hors tolérance - 2 unités</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <record id="qual_009" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="machine_id" ref="sopal_machine_polishing_01"/>
+            <field name="date">2024-11-22 14:00:00</field>
+            <field name="defect_type">surface</field>
+            <field name="severity">low</field>
+            <field name="defect_quantity">1</field>
+            <field name="description">Inégalités de surface - 1 unité à retoucher</field>
+            <field name="state">resolved</field>
+        </record>
+        
+        <!-- Défauts pour Ordre 7 -->
+        <record id="qual_010" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="machine_id" ref="sopal_machine_assembly_02"/>
+            <field name="date">2024-11-23 14:00:00</field>
+            <field name="defect_type">functionality</field>
+            <field name="severity">critical</field>
+            <field name="defect_quantity">1</field>
+            <field name="description">Cartouche défectueuse - 1 unité à remplacer</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <!-- Défauts pour Ordre 8 -->
+        <record id="qual_011" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="date">2024-11-24 09:00:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">high</field>
+            <field name="defect_quantity">2</field>
+            <field name="description">Perçage décalé - 2 unités rejetées</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <!-- Défauts pour Ordre 9 -->
+        <record id="qual_012" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="machine_id" ref="sopal_machine_finishing_01"/>
+            <field name="date">2024-11-29 15:00:00</field>
+            <field name="defect_type">surface</field>
+            <field name="severity">medium</field>
+            <field name="defect_quantity">1</field>
+            <field name="description">Bulles dans le chromage - 1 unité à retoucher</field>
+            <field name="state">in_progress</field>
+        </record>
+        
+        <!-- Défauts pour Ordre 10 -->
+        <record id="qual_013" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_design_1"/>
+            <field name="machine_id" ref="sopal_machine_molding_01"/>
+            <field name="date">2024-11-30 10:00:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">low</field>
+            <field name="defect_quantity">1</field>
+            <field name="description">Écart de longueur - 1 unité à vérifier</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <!-- Défauts pour Ordre 11 -->
+        <record id="qual_014" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="machine_id" ref="sopal_machine_assembly_01"/>
+            <field name="date">2024-12-01 14:00:00</field>
+            <field name="defect_type">functionality</field>
+            <field name="severity">high</field>
+            <field name="defect_quantity">2</field>
+            <field name="description">Poignée défectueuse - 2 unités à corriger</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <!-- Défauts pour Ordre 12 -->
+        <record id="qual_015" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="machine_id" ref="sopal_machine_molding_02"/>
+            <field name="date">2024-12-06 11:00:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">medium</field>
+            <field name="defect_quantity">1</field>
+            <field name="description">Défaut de dimension - 1 unité à corriger</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <record id="qual_016" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="machine_id" ref="sopal_machine_polishing_02"/>
+            <field name="date">2024-12-06 15:00:00</field>
+            <field name="defect_type">surface</field>
+            <field name="severity">low</field>
+            <field name="defect_quantity">2</field>
+            <field name="description">Taches d'oxydation - 2 unités à nettoyer</field>
+            <field name="state">in_progress</field>
+        </record>
+        
+        <!-- Défauts pour Ordre 13 -->
+        <record id="qual_017" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="date">2024-12-07 10:00:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">high</field>
+            <field name="defect_quantity">3</field>
+            <field name="description">Filetage incorrect - 3 unités rejetées</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <!-- Défauts Qualité supplémentaires pour Machine à RISQUE - Usinage 1 -->
+        <record id="qual_018_risky" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="date">2024-12-01 11:00:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">critical</field>
+            <field name="defect_quantity">5</field>
+            <field name="description">Filetages incorrects - 5 unités rejetées - Problème récurrent</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <record id="qual_019_risky" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="date">2024-12-03 14:00:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">high</field>
+            <field name="defect_quantity">3</field>
+            <field name="description">Perçages décalés - 3 unités non conformes</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <record id="qual_020_risky" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="date">2024-12-05 16:00:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">critical</field>
+            <field name="defect_quantity">4</field>
+            <field name="description">Dimensions hors tolérance critique - 4 unités rejetées</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <record id="qual_021_risky" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="date">2024-12-08 10:30:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">high</field>
+            <field name="defect_quantity">2</field>
+            <field name="description">Défaut de filetage - 2 unités à retravailler</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <record id="qual_022_risky" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="date">2024-12-10 15:00:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">high</field>
+            <field name="defect_quantity">3</field>
+            <field name="description">Perçages mal dimensionnés - 3 unités défectueuses</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <record id="qual_023_risky" model="production.quality.issue">
+            <field name="production_order_id" ref="mrp_production_robinet_douche_1"/>
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="date">2024-12-12 11:30:00</field>
+            <field name="defect_type">dimension</field>
+            <field name="severity">critical</field>
+            <field name="defect_quantity">6</field>
+            <field name="description">Défauts dimensionnels critiques - 6 unités rejetées - Machine nécessite maintenance urgente</field>
+            <field name="state">confirmed</field>
+        </record>
+        
+        <!-- ============================================ -->
+        <!-- ALERTES IA (basées sur les données) -->
+        <!-- ============================================ -->
+        
+        <record id="ai_alert_mold01_oee" model="production.ai.alert">
+            <field name="name">Alerte: Score OEE faible - Moulage 1</field>
+            <field name="machine_id" ref="sopal_machine_molding_01"/>
+            <field name="rule_id" ref="rule_machine_low_oee"/>
+            <field name="level">warning</field>
+            <field name="message">La machine Moulage 1 a un score OEE de 68%, en dessous du seuil de 70%</field>
+            <field name="state">new</field>
+            <field name="date">2024-12-07 12:00:00</field>
+        </record>
+        
+        <record id="ai_alert_mold02_stops" model="production.ai.alert">
+            <field name="name">Alerte: Nombre d'arrêts élevé - Moulage 2</field>
+            <field name="machine_id" ref="sopal_machine_molding_02"/>
+            <field name="rule_id" ref="rule_machine_many_stops"/>
+            <field name="level">error</field>
+            <field name="message">La machine Moulage 2 a enregistré 6 arrêts au cours des 7 derniers jours</field>
+            <field name="state">new</field>
+            <field name="date">2024-12-06 16:00:00</field>
+        </record>
+        
+        <record id="ai_alert_cnc01_quality" model="production.ai.alert">
+            <field name="name">Alerte: Taux de qualité faible - Usinage 1</field>
+            <field name="machine_id" ref="sopal_machine_machining_01"/>
+            <field name="rule_id" ref="rule_machine_low_quality"/>
+            <field name="level">warning</field>
+            <field name="message">Le taux de qualité de la machine Usinage 1 est de 94%, en dessous du seuil de 95%</field>
+            <field name="state">acknowledged</field>
+            <field name="date">2024-12-07 11:00:00</field>
+        </record>
+        
+        <record id="ai_alert_pol01_stop_rate" model="production.ai.alert">
+            <field name="name">Alerte: Taux d'arrêt élevé - Polissage 1</field>
+            <field name="machine_id" ref="sopal_machine_polishing_01"/>
+            <field name="rule_id" ref="rule_machine_high_stop_rate"/>
+            <field name="level">warning</field>
+            <field name="message">Le taux d'arrêt de la machine Polissage 1 dépasse 12% sur les 30 derniers jours</field>
+            <field name="state">new</field>
+            <field name="date">2024-12-05 14:00:00</field>
+        </record>
+        
+        <record id="ai_alert_ass02_quality" model="production.ai.alert">
+            <field name="name">Alerte: Défaut qualité critique - Assemblage 2</field>
+            <field name="machine_id" ref="sopal_machine_assembly_02"/>
+            <field name="rule_id" ref="rule_machine_low_quality"/>
+            <field name="level">critical</field>
+            <field name="message">Défaut fonctionnel critique détecté sur la machine Assemblage 2 - Action immédiate requise</field>
+            <field name="state">acknowledged</field>
+            <field name="date">2024-11-23 15:30:00</field>
+        </record>
+        
+        <record id="ai_alert_fin01_breakdown" model="production.ai.alert">
+            <field name="name">Alerte: Panne récurrente - Finition 1</field>
+            <field name="machine_id" ref="sopal_machine_finishing_01"/>
+            <field name="rule_id" ref="rule_machine_many_stops"/>
+            <field name="level">error</field>
+            <field name="message">La machine Finition 1 a enregistré plusieurs pannes au cours des 7 derniers jours</field>
+            <field name="state">new</field>
+            <field name="date">2024-11-22 18:00:00</field>
+        </record>
+        
+        <record id="ai_alert_order_delay" model="production.ai.alert">
+            <field name="name">Alerte: Retard de livraison - Ordre Cuisine Standard 3</field>
+            <field name="production_order_id" ref="mrp_production_robinet_cuisine_1"/>
+            <field name="rule_id" ref="rule_order_delay"/>
+            <field name="level">error</field>
+            <field name="message">L'ordre de production a un retard de 1 jour par rapport à la date planifiée</field>
+            <field name="state">new</field>
+            <field name="date">2024-12-08 09:00:00</field>
+        </record>
+        
+        <record id="ai_alert_order_efficiency" model="production.ai.alert">
+            <field name="name">Alerte: Efficacité faible - Ordre Lavabo Classic 4</field>
+            <field name="production_order_id" ref="mrp_production_robinet_lavabo_1"/>
+            <field name="rule_id" ref="rule_order_low_efficiency"/>
+            <field name="level">info</field>
+            <field name="message">L'ordre de production a une efficacité de 75%, en dessous de l'objectif de 80%</field>
+            <field name="state">new</field>
+            <field name="date">2024-12-07 15:00:00</field>
+        </record>
+        
+    </data>
+</odoo>
+
+
+
+
