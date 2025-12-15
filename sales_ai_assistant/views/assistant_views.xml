@@ -1,0 +1,35 @@
+<odoo>
+    <!-- Action and menu to open the assistant wizard -->
+    <record id="action_sales_ai_assistant" model="ir.actions.act_window">
+        <field name="name">Assistant IA Ventes</field>
+        <field name="res_model">sales.ai.assistant</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_sales_ai_assistant_root"
+        name="Assistant IA"
+        parent="sale.menu_sale_report"
+        sequence="99"
+        action="action_sales_ai_assistant"
+        groups="sales_team.group_sale_salesman" />
+
+    <!-- Wizard form -->
+    <record id="view_sales_ai_assistant_form" model="ir.ui.view">
+        <field name="name">sales.ai.assistant.form</field>
+        <field name="model">sales.ai.assistant</field>
+        <field name="arch" type="xml">
+            <form string="Assistant IA Ventes">
+                <group>
+                    <field name="question" placeholder="Posez votre question (ex: clients inactifs 60 jours)"/>
+                    <button name="action_ask" type="object" string="Analyser" class="btn-primary"/>
+                </group>
+                <group>
+                    <field name="answer" nolabel="1" readonly="1"/>
+                </group>
+            </form>
+        </field>
+    </record>
+</odoo>
+
